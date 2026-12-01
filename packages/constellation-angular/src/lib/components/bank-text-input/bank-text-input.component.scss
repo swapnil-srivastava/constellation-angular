@@ -1,31 +1,39 @@
-// Bank-style text input. Every value is a custom property, so a host app can
-// retheme it without touching the package (set them on :root or a wrapper).
-:host {
-  --cx-field-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --cx-field-text: #373737;
-  --cx-field-muted: #595959;
-  --cx-field-bg: #fff;
-  --cx-field-border: #8c8c8c;
-  --cx-field-border-active: #6e6e6e;
-  --cx-field-border-width: 2px;
-  --cx-field-radius: 0;
-  --cx-field-focus-ring: #58595b;
-  --cx-field-error: #d21f1e;
-  --cx-field-error-bg: #ffeded;
-  --cx-field-disabled-bg: #eee;
-  --cx-field-disabled: #bbb;
-  // Space under each field. Pega's form layouts have no row gap (the SDK's mat-form-field
-  // brings its own padding), so the field provides it.
-  --cx-field-gap: 24px;
+// Bank-style text input. Every value reads a --cx-field-* custom property with a
+// default, so a host app can retheme it from :root or any wrapper without touching
+// the package. The properties are not declared here, so inherited values win.
+$font: var(--cx-field-font, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
+$text: var(--cx-field-text, #373737);
+$muted: var(--cx-field-muted, #595959);
+$bg: var(--cx-field-bg, #fff);
+$border: var(--cx-field-border, #8c8c8c);
+$border-active: var(--cx-field-border-active, #6e6e6e);
+$border-width: var(--cx-field-border-width, 2px);
+$radius: var(--cx-field-radius, 0);
+$focus-ring: var(--cx-field-focus-ring, #58595b);
+$error: var(--cx-field-error, #d21f1e);
+$error-bg: var(--cx-field-error-bg, #ffeded);
+$disabled-bg: var(--cx-field-disabled-bg, #eee);
+$disabled: var(--cx-field-disabled, #bbb);
+// Space under each editable field. Pega's form layouts have no row gap (the SDK's
+// mat-form-field brings its own padding), so the field provides it.
+$gap: var(--cx-field-gap, 24px);
 
+:host {
   display: block;
-  margin-block-end: var(--cx-field-gap);
-  font-family: var(--cx-field-font);
+  font-family: $font;
 }
 
-// Inside editable table cells the row already spaces the fields.
-:host-context(td),
-:host-context(th) {
+// Only the editable field gets the gap: hidden, read-only and display-only render
+// the SDK's own components with their own spacing.
+.bank-field {
+  margin-block-end: $gap;
+}
+
+// No gap after the last field of a region, nor where the container already spaces
+// its items: SDK editable tables and list-view filter grids (row-gap 1rem).
+:host(:last-child) .bank-field,
+:host-context(.mat-mdc-table) .bank-field,
+:host-context([class*='psdk-grid-filter']) .bank-field {
   margin-block-end: 0;
 }
 
@@ -36,25 +44,25 @@
   min-height: 48px;
   padding: 6px 12px 4px;
   box-sizing: border-box;
-  background: var(--cx-field-bg);
-  border: var(--cx-field-border-width) solid var(--cx-field-border);
-  border-radius: var(--cx-field-radius);
+  background: $bg;
+  border: $border-width solid $border;
+  border-radius: $radius;
   cursor: text;
   transition:
     border-color 0.12s ease,
     box-shadow 0.12s ease;
 
   &:hover {
-    border-color: var(--cx-field-border-active);
+    border-color: $border-active;
   }
 
   &:focus-within {
-    border-color: var(--cx-field-border-active);
+    border-color: $border-active;
   }
 
   // Keyboard focus: a 3px ring outside the box, as in the reference.
   &:has(.bank-field__input:focus-visible) {
-    box-shadow: 0 0 0 3px var(--cx-field-focus-ring);
+    box-shadow: 0 0 0 3px $focus-ring;
     // Forced-colors mode drops box-shadow but paints this outline, so focus stays visible.
     outline: 2px solid transparent;
     outline-offset: 2px;
@@ -64,7 +72,7 @@
 .bank-field__label {
   font-size: 13px;
   line-height: 18px;
-  color: var(--cx-field-text);
+  color: $text;
   cursor: inherit;
 
   &--hidden {
@@ -79,7 +87,7 @@
 
 .bank-field__required {
   margin-inline-start: 2px;
-  color: var(--cx-field-error);
+  color: $error;
 }
 
 .bank-field__input {
@@ -87,14 +95,14 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--cx-field-text);
+  color: $text;
   font: inherit;
   font-size: 16px;
   line-height: 24px;
   outline: none; // focus is shown on the box (see :focus-within)
 
   &::placeholder {
-    color: var(--cx-field-muted);
+    color: $muted;
     opacity: 1;
   }
 }
@@ -108,11 +116,11 @@
 
 .bank-field__helper {
   margin-block-start: 4px;
-  color: var(--cx-field-muted);
+  color: $muted;
 }
 
 .bank-field__error {
-  color: var(--cx-field-error);
+  color: $error;
   font-weight: 600;
 
   &:not(:empty) {
@@ -122,11 +130,11 @@
 
 // Error: red border and a light red fill, like the reference.
 .bank-field--error .bank-field__box {
-  border-color: var(--cx-field-error);
-  background: var(--cx-field-error-bg);
+  border-color: $error;
+  background: $error-bg;
 
   &:focus-within {
-    border-color: var(--cx-field-error);
+    border-color: $error;
   }
 }
 
@@ -137,14 +145,14 @@
 }
 
 .bank-field--disabled .bank-field__box {
-  background: var(--cx-field-disabled-bg);
-  border-color: var(--cx-field-disabled);
+  background: $disabled-bg;
+  border-color: $disabled;
   box-shadow: none;
   cursor: not-allowed;
 
   .bank-field__label,
   .bank-field__input {
-    color: var(--cx-field-disabled);
+    color: $disabled;
     cursor: not-allowed;
   }
 }
