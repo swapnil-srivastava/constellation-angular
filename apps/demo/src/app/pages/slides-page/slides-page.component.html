@@ -48,9 +48,9 @@
     <button type="button" (click)="go(index() - 1)" [attr.aria-disabled]="index() === 1">Previous</button>
     <span class="counter">{{ index() }} of {{ total }}</span>
     <button type="button" (click)="go(index() + 1)" [attr.aria-disabled]="index() === total">Next</button>
-    <button type="button" class="fullscreen" (click)="toggleFullscreen()">Full screen</button>
+    <button type="button" class="fullscreen" (click)="toggleFullscreen()">{{ fullscreen() ? 'Exit full screen' : 'Full screen' }}</button>
   </nav>
   <!-- Focus stays on the control the presenter used, so announce the new slide here. -->
-  <p class="visually-hidden" aria-live="polite">Slide {{ index() }} of {{ total }}: {{ slide().title }}</p>
+  <p class="visually-hidden" aria-live="polite">{{ announcement() }}</p>
   <p class="hint">Use the arrow keys, Page Up and Page Down, or Home and End to move between slides.</p>
 </div>

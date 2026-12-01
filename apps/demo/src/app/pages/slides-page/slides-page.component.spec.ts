@@ -95,9 +95,18 @@ describe('SlidesPageComponent', () => {
     expect(links.length).toBe(SOURCES.length);
   });
 
-  it('announces the current slide in a polite live region', async () => {
+  it('announces slide changes in a polite live region, but not on arrival', async () => {
     await open('/slides/2');
-    const live = el.querySelector('[aria-live="polite"]');
-    expect(live?.textContent?.trim()).toBe(`Slide 2 of ${SLIDES.length}: ${SLIDES[1].title}`);
+    const live = () => el.querySelector('[aria-live="polite"]')?.textContent?.trim();
+    expect(live()).toBe('');
+    await press('ArrowRight');
+    expect(live()).toBe(`Slide 3 of ${SLIDES.length}: ${SLIDES[2].title}`);
+  });
+
+  it('ignores Shift with arrow keys', async () => {
+    await open('/slides');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', shiftKey: true, bubbles: true }));
+    await harness.fixture.whenStable();
+    expect(title()).toBe(SLIDES[0].title);
   });
 });

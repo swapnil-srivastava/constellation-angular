@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { AppComponent } from './app.component';
 
-@Component({ template: '<h1>Stub</h1>' })
+@Component({ template: '<h1 tabindex="-1">Stub</h1>' })
 class StubPageComponent {}
 
 describe('AppComponent (shell)', () => {
@@ -17,15 +17,19 @@ describe('AppComponent (shell)', () => {
         provideZonelessChangeDetection(),
         provideRouter([
           { path: '', component: StubPageComponent },
-          { path: 'story', component: StubPageComponent }
+          { path: 'story', component: StubPageComponent },
+          { path: 'slides/:n', component: StubPageComponent }
         ])
       ]
     }).compileComponents();
     fixture = TestBed.createComponent(AppComponent);
     el = fixture.nativeElement as HTMLElement;
+    document.body.appendChild(el);
     await TestBed.inject(Router).navigateByUrl('/story');
     await fixture.whenStable();
   });
+
+  afterEach(() => el.remove());
 
   const link = (name: string) =>
     Array.from(el.querySelectorAll('header nav a')).find(a => a.textContent?.trim() === name) as HTMLAnchorElement | undefined;
@@ -51,5 +55,18 @@ describe('AppComponent (shell)', () => {
     const skip = el.querySelector('a.skip-link') as HTMLAnchorElement | null;
     expect(skip?.getAttribute('href')).toBe('#main');
     expect(el.querySelector('main#main')).not.toBeNull();
+  });
+
+  it('moves focus to the new page heading, but not between slides', async () => {
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/slides/1');
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(el.querySelector('main h1'));
+    const next = document.createElement('button');
+    el.appendChild(next);
+    next.focus();
+    await router.navigateByUrl('/slides/2');
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(next);
   });
 });

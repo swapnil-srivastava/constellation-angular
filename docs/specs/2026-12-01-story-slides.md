@@ -10,7 +10,7 @@ Swapnil presents the story to a Dutch bank. A deck inside the live app means one
 ## Goals
 1. Add a `/slides` route with one slide per story section, generated from `story-content.ts`, so the page and the deck never disagree.
 2. Make it presenter-friendly: arrow keys, Page Up/Down, Home and End, Previous and Next buttons, a "3 of 11" counter, full screen, and a deep link per slide (`/slides/3`).
-3. Keep the shell's accessibility rules: each slide is a screen with one `h1`, focus moves to it on change, all controls are real buttons, and nothing depends on colour alone.
+3. Keep the shell's accessibility rules: each slide is a screen with one `h1`. Entering the deck moves focus to that `h1`; moving between slides leaves focus on the control used and announces the new slide in a polite live region. All controls are real buttons, the controls stay in view (sticky), Page Up/Down, Home and End page only when the slide fits on screen (otherwise they scroll), and nothing depends on colour alone.
 
 ## Non-goals
 - Speaker notes, transitions, PDF or PPTX export (the browser can print to PDF).
