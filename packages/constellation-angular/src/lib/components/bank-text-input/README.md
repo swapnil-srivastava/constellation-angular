@@ -35,5 +35,5 @@ The error area is `aria-live="polite"`.
 
 ## Theming
 
-All colours, the font and the radius are custom properties on `:host`
-(`--cx-field-*`). The font falls back to the system sans-serif stack; no web font is loaded.
+All colours, the font, the radius and the space under each field (`--cx-field-gap`, 24px;
+0 inside table cells) are custom properties on `:host` (`--cx-field-*`). The font falls back to the system sans-serif stack; no web font is loaded.

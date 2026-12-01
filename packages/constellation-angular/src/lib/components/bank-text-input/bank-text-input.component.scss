@@ -14,9 +14,19 @@
   --cx-field-error-bg: #ffeded;
   --cx-field-disabled-bg: #eee;
   --cx-field-disabled: #bbb;
+  // Space under each field. Pega's form layouts have no row gap (the SDK's mat-form-field
+  // brings its own padding), so the field provides it.
+  --cx-field-gap: 24px;
 
   display: block;
+  margin-block-end: var(--cx-field-gap);
   font-family: var(--cx-field-font);
+}
+
+// Inside editable table cells the row already spaces the fields.
+:host-context(td),
+:host-context(th) {
+  margin-block-end: 0;
 }
 
 .bank-field__box {
