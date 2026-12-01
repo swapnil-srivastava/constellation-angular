@@ -4,6 +4,7 @@ import { Injectable, inject } from '@angular/core';
 import { getSdkConfig, loginIfNecessary } from '@pega/auth/lib/sdk-auth-manager';
 import { compareSdkPCoreVersions, getSdkComponentMap } from '@pega/angular-sdk-components';
 import { initializeAuthentication } from './auth';
+import { buildComponentMap } from './component-map';
 import { constellationWindow, PConnectLike } from './pcore';
 import { CONSTELLATION_OPTIONS, ConstellationSdkConfig } from './types';
 
@@ -51,7 +52,7 @@ export class ConstellationBootstrapService {
       win.PCore!.onPCoreReady(async renderObj => {
         try {
           compareSdkPCoreVersions();
-          await getSdkComponentMap(this.options.localComponentMap ?? {});
+          await getSdkComponentMap(buildComponentMap(this.options.localComponentMap));
           // Required so PConnect.createComponent returns the c11n environment
           win.PCore!.registerComponentCreator(c11nEnv => c11nEnv);
           resolve(renderObj.props.getPConnect());

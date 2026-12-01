@@ -1,0 +1,51 @@
+@if (displayMode$) {
+  @if (bVisible$ !== false) {
+    <component-mapper name="FieldValueList" [props]="{ label$, value$, displayMode$ }"></component-mapper>
+  }
+} @else if (!bReadonly$ && bHasForm$) {
+  @if (bVisible$) {
+    <div
+      class="bank-field"
+      [formGroup]="formGroup$"
+      [class.bank-field--filled]="filled"
+      [class.bank-field--error]="showError"
+      [class.bank-field--warning]="bFieldMessageVisible$"
+      [class.bank-field--disabled]="bDisabled$"
+    >
+      <div class="bank-field__box">
+        <label class="bank-field__label" [class.bank-field__label--hidden]="hideLabel" [for]="inputId">
+          {{ label$ }}
+          @if (bRequired$) {
+            <span class="bank-field__required" aria-hidden="true">*</span>
+          }
+        </label>
+        <input
+          class="bank-field__input"
+          type="text"
+          [id]="inputId"
+          [placeholder]="placeholder"
+          [value]="value$"
+          [required]="bRequired$"
+          [attr.aria-invalid]="showError ? 'true' : null"
+          [attr.aria-describedby]="describedBy"
+          [attr.data-test-id]="testId"
+          [formControl]="fieldControl"
+          (change)="fieldOnChange($event)"
+          (blur)="fieldOnBlur($event)"
+        />
+      </div>
+      @if (helperText) {
+        <div class="bank-field__helper" [id]="helperId" [appFieldWarning]="bFieldMessageVisible$">{{ helperText }}</div>
+      }
+      <div class="bank-field__error" [id]="errorId" aria-live="polite">
+        @if (showError) {
+          {{ getErrorMessage() }}
+        }
+      </div>
+    </div>
+  }
+} @else {
+  @if (bVisible$ !== false) {
+    <component-mapper name="Text" [props]="{ pConn$, formatAs$: 'text' }"></component-mapper>
+  }
+}

@@ -1,0 +1,143 @@
+// Bank-style text input. Every value is a custom property, so a host app can
+// retheme it without touching the package (set them on :root or a wrapper).
+:host {
+  --cx-field-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --cx-field-text: #373737;
+  --cx-field-muted: #595959;
+  --cx-field-bg: #fff;
+  --cx-field-border: #8c8c8c;
+  --cx-field-border-active: #6e6e6e;
+  --cx-field-border-width: 2px;
+  --cx-field-radius: 0;
+  --cx-field-focus-ring: #58595b;
+  --cx-field-error: #d21f1e;
+  --cx-field-error-bg: #ffeded;
+  --cx-field-disabled-bg: #eee;
+  --cx-field-disabled: #bbb;
+
+  display: block;
+  margin-block-end: 16px;
+  font-family: var(--cx-field-font);
+}
+
+.bank-field__box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 48px;
+  padding: 6px 12px 4px;
+  box-sizing: border-box;
+  background: var(--cx-field-bg);
+  border: var(--cx-field-border-width) solid var(--cx-field-border);
+  border-radius: var(--cx-field-radius);
+  cursor: text;
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
+
+  &:hover {
+    border-color: var(--cx-field-border-active);
+  }
+
+  &:focus-within {
+    border-color: var(--cx-field-border-active);
+    box-shadow: 0 0 0 3px var(--cx-field-focus-ring);
+    // Forced-colors mode drops box-shadow but paints this outline, so focus stays visible.
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+}
+
+.bank-field__label {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--cx-field-text);
+  cursor: inherit;
+
+  &--hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.bank-field__required {
+  margin-inline-start: 2px;
+  color: var(--cx-field-error);
+}
+
+.bank-field__input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cx-field-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  outline: none; // focus is shown on the box (see :focus-within)
+
+  &::placeholder {
+    color: var(--cx-field-muted);
+    opacity: 1;
+  }
+}
+
+.bank-field__helper,
+.bank-field__error {
+  padding-inline: 12px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.bank-field__helper {
+  margin-block-start: 4px;
+  color: var(--cx-field-muted);
+}
+
+.bank-field__error {
+  color: var(--cx-field-error);
+  font-weight: 600;
+
+  &:not(:empty) {
+    margin-block-start: 4px;
+  }
+}
+
+// Error: red border and a light red fill, like the reference.
+.bank-field--error .bank-field__box {
+  border-color: var(--cx-field-error);
+  background: var(--cx-field-error-bg);
+
+  &:focus-within {
+    border-color: var(--cx-field-error);
+  }
+}
+
+// Warning field message (Pega's "field message"): the helper text is coloured by
+// appFieldWarning; give the box the same colour so the state is not text-only.
+.bank-field--warning .bank-field__box {
+  border-color: var(--app-alert-warning-border-color, #8a5300);
+}
+
+.bank-field--disabled .bank-field__box {
+  background: var(--cx-field-disabled-bg);
+  border-color: var(--cx-field-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+
+  .bank-field__label,
+  .bank-field__input {
+    color: var(--cx-field-disabled);
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bank-field__box {
+    transition: none;
+  }
+}
