@@ -8,36 +8,37 @@ Swapnil, 2026-12-01: "Use ASN Color Plate in the website throughout." The websit
 
 ## Scope
 - Host app only. The npm package is not changed (it is changed only when Swapnil asks for it).
-  The package's bank-style text input already uses ASN's greys and error red, so it matches without a change.
+  The package's bank-style text input already uses ASN's greys and error red; its grey focus ring stays as is,
+  since its tokens are set on the component host and can only change in the package.
 - Colours only. No ASN logo, font, icons or shapes. Typography stays Roboto.
 
 ## Source
-ASN Bank's public stylesheet `static.asn.nl/style/style.css` (`@asn/style` 1.0.6), light theme custom properties,
-read 2026-12-01. Values are copied as hex codes into our own tokens in `apps/demo/src/_asn-theme.scss`.
+The light theme of ASN Bank's public website stylesheet, read 2026-12-01. Values are copied as hex codes into our own tokens in `apps/demo/src/_asn-theme.scss`.
 
-| ASN token (light) | Value | Our token |
+| ASN use | Value | Our token |
 | --- | --- | --- |
-| `--color-background-button-primary`, `--color-text-heading-primary` | #1f7d65 | `--mat-sys-primary` |
-| `--color-background-button-primary-hover` | #175c4a | `--mat-sys-on-primary-container` |
-| `--color-background-header`, `--color-background-panel-secondary` | #ebf7f4 | `--mat-sys-primary-container` |
-| `--color-link`, `--color-selected` | #761234 | `--mat-sys-secondary` (links) |
-| `--color-link-hover` | #590e27 | `--mat-sys-on-secondary-container` |
-| `--color-background-panel-primary` | #fdf3e5 | `--mat-sys-secondary-container` |
-| `--color-text-header-link-hover` | #ce3531 | `--mat-sys-tertiary` |
-| `--color-background-card-message-hover` | #fadeb8 | `--mat-sys-tertiary-container` |
-| `--color-text-primary` | #373737 | `--mat-sys-on-surface`, `--mat-sys-on-background` |
-| `--color-border` | #8c8c8c | `--mat-sys-outline` |
-| `--color-border-card` | #ddd | `--mat-sys-outline-variant` |
-| `--color-background-hover`, `--color-background-footer`, `--color-horizontal-rule-tab-bar` | #f5f5f5, #eee, #e3e3e3 | surface containers |
-| `--color-error`, `--color-background-error` | #d21f1e, #ffeded | `--mat-sys-error`, `--mat-sys-error-container` |
-| `--color-background-toast` | #272727 | `--mat-sys-inverse-surface` |
+| Primary buttons, headings | #1f7d65 | `--mat-sys-primary` |
+| Button hover | #175c4a | `--mat-sys-on-primary-container` |
+| Header and panel tint | #ebf7f4 | `--mat-sys-primary-container` |
+| Links, selected state | #761234 | `--mat-sys-secondary` (links) |
+| Link hover | #590e27 | `--mat-sys-on-secondary-container` |
+| Highlighted panel | #fdf3e5 | `--mat-sys-secondary-container` |
+| Header link hover | #ce3531 | `--mat-sys-tertiary` |
+| Message card hover | #fadeb8 | `--mat-sys-tertiary-container` |
+| Body text | #373737 | `--mat-sys-on-surface`, `--mat-sys-on-background` |
+| Input border | #8c8c8c | `--mat-sys-outline` |
+| Card border | #ddd | `--mat-sys-outline-variant` |
+| Hover, footer, rules | #f5f5f5, #eee, #e3e3e3 | surface containers |
+| Error text and background | #d21f1e, #ffeded | `--mat-sys-error`, `--mat-sys-error-container` |
+| Toast | #272727 | `--mat-sys-inverse-surface` |
 
 One deviation: ASN's small text grey #6e6e6e is 4.4:1 on #eee, below AA, so `--mat-sys-on-surface-variant` is #595959.
-ASN's coral `--color-primary` #ed5d4c is 3.3:1 on white, so it is kept for non-text use only (`tertiary-fixed-dim`).
+ASN's coral accent #ed5d4c is 3.3:1 on white, so it is kept for non-text use only (`tertiary-fixed-dim`).
 
 ## How it is applied
-- `apps/demo/src/_asn-theme.scss` defines `.asn { --mat-sys-*: … }` plus the SDK's `--app-*` variables
-  (alert colours, details status, icon filter).
+- `apps/demo/src/_asn-theme.scss` defines `.asn:not(.dark) { --mat-sys-*: … }` plus the three `--app-*` variables
+  SDK 26.1.10 reads that carry colour: field warning text, divider and the icon filter.
+- If `sdk-config.json` sets `"theme": "dark"`, the dark theme still applies.
 - `styles.scss` loads it after the package styles, and `index.html` puts `asn` on `<body>`, so it wins over the
   package's `.light` (violet) theme with the same specificity.
 - Every page already reads `--mat-sys-*` tokens, so the shell, the case form, `/story` and `/slides` all follow.
@@ -66,7 +67,9 @@ Contrast of every token pair the app uses (WCAG 2.1 relative luminance):
 | outline / surface (non-text) | #8c8c8c on #fff | 3.36:1 | 3:1 |
 | focus ring (primary, on-primary) | #1f7d65 / #fff | 5.02:1 | 3:1 |
 
-Focus rings, labels, keyboard order and `aria-*` are unchanged.
+| field warning text (`--app-alert-warning-border-color`) | #8a5300 on #fff | 6.33:1 | 4.5:1 |
+
+ASN's amber #f5a623 (2:1 on white) is not used for text. Focus rings, labels, keyboard order and `aria-*` are unchanged.
 
 ## Acceptance
 - [ ] Header, buttons, headings and stat figures are ASN green; links are burgundy; status pills are cream.
