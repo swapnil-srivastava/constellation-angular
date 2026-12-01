@@ -38,6 +38,6 @@ The error area is `aria-live="polite"`.
 All colours, the font, the radius and the space under each field are custom properties
 with defaults (`--cx-field-*`), for example `--cx-field-gap` (24px). Set them on `:root`
 or any wrapper. The gap is 0 inside SDK editable tables
-and inside list-view filter grids, which space their items already. Hidden, read-only and
+and in the list-view filter bar, which space their items already. Hidden, read-only and
 display-only fields add no gap. The font falls back to the system sans-serif stack; no web
 font is loaded.
