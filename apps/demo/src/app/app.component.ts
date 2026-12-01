@@ -1,130 +1,111 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  Injector,
-  afterNextRender,
-  computed,
-  effect,
-  inject,
-  signal,
-  viewChild
-} from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { EmbedCaseComponent } from '@swapnil-srivastava/constellation-angular';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, inject, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 
-type Status = 'idle' | 'running' | 'cancelled' | 'completed' | 'failed';
-
-const COPY: Record<Status, { title: string; message: string }> = {
-  idle: { title: 'Start a case', message: 'Start a new case. The steps and fields come from your Pega application.' },
-  running: { title: 'Your case', message: '' },
-  completed: { title: 'Case submitted', message: 'Thank you. Your case was submitted.' },
-  cancelled: { title: 'Case cancelled', message: 'The case was cancelled. Nothing was submitted.' },
-  failed: { title: 'The case could not be started', message: 'Something went wrong while starting the case. Please try again.' }
-};
-
+/** App shell: header nav and the routed page. Pages: case-page (/) and story-page (/story). */
 @Component({
   selector: 'app-root',
-  imports: [EmbedCaseComponent, MatButtonModule],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <a class="skip-link" href="#main" (click)="skipToMain($event)">Skip to main content</a>
     <header class="app-header">
       <span class="app-name">Constellation case demo</span>
+      <nav aria-label="Main">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Live case</a>
+        <a routerLink="/story" routerLinkActive="active" ariaCurrentWhenActive="page">Why AI for Pega</a>
+      </nav>
     </header>
 
-    <main class="app-main">
-      <h1 #heading tabindex="-1">{{ copy().title }}</h1>
-      <!-- One persistent live region: screen readers announce its text when the status changes -->
-      <p role="status" [class.app-status-empty]="!copy().message">{{ copy().message }}</p>
-      @switch (status()) {
-        @case ('running') {
-          <!-- Leave caseType empty to use serverConfig.appMashupCaseType from sdk-config.json -->
-          <cx-embed-case
-            [caseType]="caseType"
-            (cancelled)="status.set('cancelled')"
-            (completed)="status.set('completed')"
-            (failed)="status.set('failed')"
-          />
-        }
-        @case ('failed') {
-          <button mat-flat-button type="button" (click)="start()">Try again</button>
-        }
-        @case ('idle') {
-          <button mat-flat-button type="button" (click)="start()">Start case</button>
-        }
-        @default {
-          <button mat-flat-button type="button" (click)="start()">Start again</button>
-        }
-      }
+    <main #main id="main" class="app-main" tabindex="-1">
+      <router-outlet />
     </main>
   `,
   styles: `
     :host {
       display: block;
     }
+    .skip-link {
+      position: absolute;
+      left: 8px;
+      top: -48px;
+      z-index: 10;
+      padding: 8px 16px;
+      background: var(--mat-sys-surface);
+      color: var(--mat-sys-on-surface);
+      border-radius: 4px;
+    }
+    .skip-link:focus {
+      top: 8px;
+    }
     .app-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
       min-height: 56px;
       padding: 0 16px;
       background: var(--mat-sys-primary);
       color: var(--mat-sys-on-primary);
       font: var(--mat-sys-title-medium);
     }
+    nav {
+      display: flex;
+      gap: 4px;
+    }
+    nav a {
+      color: var(--mat-sys-on-primary);
+      font: var(--mat-sys-label-large);
+      text-decoration: none;
+      padding: 10px 12px;
+      border-bottom: 3px solid transparent;
+    }
+    nav a.active {
+      border-bottom-color: var(--mat-sys-on-primary);
+    }
+    nav a:focus-visible,
+    .skip-link:focus-visible {
+      outline: 2px solid var(--mat-sys-on-primary);
+      outline-offset: 2px;
+    }
+    .skip-link:focus-visible {
+      outline-color: var(--mat-sys-primary);
+    }
     .app-main {
-      max-width: 960px;
-      margin: 0 auto;
       padding: 24px 16px 48px;
     }
-    h1 {
-      font: var(--mat-sys-headline-small);
-      color: var(--mat-sys-on-background);
-      margin: 0 0 12px;
-    }
-    h1:focus {
+    .app-main:focus {
       outline: none;
-    }
-    h1:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--mat-sys-primary);
-      outline-offset: 4px;
-    }
-    .app-status-empty {
-      display: none;
-    }
-    p {
-      font: var(--mat-sys-body-large);
-      color: var(--mat-sys-on-surface-variant);
-      margin: 0 0 24px;
     }
   `
 })
 export class AppComponent {
-  /**
-   * Case type class to create. Empty uses PEGA_CASE_TYPE from sdk-config.json.
-   * For quick tests you can override it in the URL: ?caseType=ORG-App-Work-MyCase
-   */
-  readonly caseType = new URLSearchParams(window.location.search).get('caseType') ?? '';
-  readonly status = signal<Status>('idle');
-  protected readonly copy = computed(() => COPY[this.status()]);
-
-  private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
   private readonly injector = inject(Injector);
-  private firstRender = true;
 
   constructor() {
-    // Move focus to the new screen's heading so keyboard and screen reader users land on it.
-    effect(() => {
-      this.status();
-      if (this.firstRender) {
-        this.firstRender = false;
-        return;
-      }
-      afterNextRender(() => this.heading()?.nativeElement.focus(), { injector: this.injector });
-    });
+    // After an in-app navigation, move focus to the new page's heading so screen reader users hear it.
+    let first = true;
+    inject(Router)
+      .events.pipe(
+        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+        takeUntilDestroyed(inject(DestroyRef))
+      )
+      .subscribe(e => {
+        if (first) {
+          first = false;
+          return;
+        }
+        if (e.urlAfterRedirects.includes('#')) return; // fragment links scroll to their target instead
+        afterNextRender(() => (this.main().nativeElement.querySelector('h1') as HTMLElement | null)?.focus(), { injector: this.injector });
+      });
   }
 
-  start(): void {
-    this.status.set('running');
+  /** The skip link would resolve against <base href="/"> and leave the page, so focus main directly. */
+  skipToMain(event: Event): void {
+    event.preventDefault();
+    this.main().nativeElement.focus();
   }
 }

@@ -3,5 +3,11 @@
   "framework": null,
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm turbo run build --filter=demo...",
-  "outputDirectory": "apps/demo/dist/browser"
+  "outputDirectory": "apps/demo/dist/browser",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

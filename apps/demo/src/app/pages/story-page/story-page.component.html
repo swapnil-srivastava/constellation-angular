@@ -1,0 +1,120 @@
+<div class="hero">
+  <p class="eyebrow">{{ hero.eyebrow }}</p>
+  <h1 tabindex="-1">{{ hero.title }}</h1>
+  <p class="lead"><app-rich-text [parts]="hero.lead" /></p>
+  <a class="cta" routerLink="/">See the live case</a>
+</div>
+
+<section aria-labelledby="problem">
+  <h2 id="problem">The problem we are solving</h2>
+  <div class="grid">
+    @for (p of problem; track p.title) {
+      <article class="card">
+        <h3>{{ p.title }}</h3>
+        <p><app-rich-text [parts]="p.body" /></p>
+      </article>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="why-now">
+  <h2 id="why-now">Why now</h2>
+  <div class="grid">
+    @for (p of whyNow; track p.title) {
+      <article class="card">
+        <h3>{{ p.title }}</h3>
+        <p><app-rich-text [parts]="p.body" /></p>
+      </article>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="tracks">
+  <h2 id="tracks">How AI helps</h2>
+  <div class="tracks">
+    @for (t of tracks; track t.title) {
+      <article class="track">
+        <h3>{{ t.title }}</h3>
+        <p class="muted"><app-rich-text [parts]="t.intro" /></p>
+        <ul class="steps">
+          @for (p of t.points; track p.title) {
+            <li>
+              <h4>{{ p.title }}</h4>
+              <p><app-rich-text [parts]="p.body" /></p>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="proof">
+  <h2 id="proof">Proof from this project</h2>
+  <div class="grid">
+    @for (p of proof; track p.title) {
+      <article class="card">
+        <p class="status"><span class="visually-hidden">Status: </span>{{ p.status }}</p>
+        <h3>{{ p.title }}</h3>
+        <p><app-rich-text [parts]="p.body" /></p>
+        @if (p.link; as link) {
+          @if (isInternal(link.href)) {
+            <a [routerLink]="link.href">{{ link.label }}</a>
+          } @else {
+            <a [href]="link.href">{{ link.label }}</a>
+          }
+        }
+      </article>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="evidence">
+  <h2 id="evidence">What the evidence says</h2>
+  <p class="intro"><app-rich-text [parts]="evidence.intro" /></p>
+  <ul class="stats">
+    @for (s of evidence.stats; track s.figure) {
+      <li class="card">
+        <p class="figure">{{ s.figure }}</p>
+        <p><app-rich-text [parts]="s.body" /></p>
+      </li>
+    }
+  </ul>
+  <p class="takeaway"><app-rich-text [parts]="evidence.takeaway" /></p>
+</section>
+
+<section aria-labelledby="regulation">
+  <h2 id="regulation">Fit with EU banking rules</h2>
+  <div class="grid">
+    @for (p of regulation; track p.title) {
+      <article class="card">
+        <h3>{{ p.title }}</h3>
+        <p><app-rich-text [parts]="p.body" /></p>
+      </article>
+    }
+  </div>
+</section>
+
+<section aria-labelledby="business-case">
+  <h2 id="business-case">The business case</h2>
+  <dl class="case">
+    @for (p of businessCase; track p.title) {
+      <div class="card">
+        <dt>{{ p.title }}</dt>
+        <dd><app-rich-text [parts]="p.body" /></dd>
+      </div>
+    }
+  </dl>
+  <a class="cta" routerLink="/">Open the live case</a>
+</section>
+
+<section aria-labelledby="sources">
+  <h2 id="sources">Sources</h2>
+  <ol class="sources">
+    @for (s of sources; track s.id) {
+      <li [id]="'source-' + s.id" tabindex="-1">
+        <a [href]="s.url">{{ s.title }}</a>. {{ s.publisher }}, {{ s.date }}.
+      </li>
+    }
+  </ol>
+</section>
