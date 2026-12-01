@@ -70,7 +70,7 @@ export class SlidesPageComponent {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
     const target = event.target;
     if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) return;
-    if (event.key === 'f') {
+    if (event.key.toLowerCase() === 'f') {
       event.preventDefault();
       this.toggleFullscreen();
       return;

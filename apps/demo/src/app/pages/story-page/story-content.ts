@@ -129,6 +129,9 @@ export const SOURCES: readonly Source[] = [
   }
 ];
 
+/** Published version of the Angular package, shared by the story page and the slides. */
+export const PACKAGE_VERSION = '0.1.0';
+
 export const HERO = {
   eyebrow: 'Pega Constellation, delivered in Angular, built with AI',
   title: 'Why AI for Pega',
@@ -271,7 +274,7 @@ export const PROOF: readonly ProofPoint[] = [
   {
     title: 'Reusable Angular package',
     status: 'Published',
-    body: ['@swapnil-srivastava/constellation-angular 0.1.0 on npm, with CI on every change and automatic release on a version bump.'],
+    body: [`@swapnil-srivastava/constellation-angular ${PACKAGE_VERSION} on npm, with CI on every change and automatic release on a version bump.`],
     link: { label: 'View the package on npm', href: 'https://www.npmjs.com/package/@swapnil-srivastava/constellation-angular' }
   },
   {

@@ -5,7 +5,7 @@
  * Rules: every title states the slide's point; card bodies stay at or under 25 words; facts, citations and
  * placeholders come only from story-content.ts and its SOURCES. Do not add a figure without a source.
  */
-import { Rich } from '../story-page/story-content';
+import { PACKAGE_VERSION, Rich } from '../story-page/story-content';
 
 export interface SlideItem {
   readonly title: Rich;
@@ -70,7 +70,7 @@ export const SLIDES: readonly Slide[] = [
     title: 'Pega now supports exactly this route',
     items: [
       { title: ['Angular is supported'], body: ["Pega's Angular SDK for Infinity '26 is in standard support through 31 January 2028.", { cite: 1 }], tag: "Infinity '26" },
-      { title: ['AI is in the platform'], body: ['Blueprint agents generate workflows, views and data models from imported designs and legacy assets.', { cite: 2 }], tag: "Infinity '25" },
+      { title: ['AI is in the platform'], body: ['Importing a Blueprint generates workflows, views and data models, and agents analyse legacy assets.', { cite: 2 }], tag: "Infinity '25" },
       {
         title: ['Outside agents are welcome'],
         body: ['Open MCP support lets authorised agents, including ones built on Claude, run Pega processes and author rules.', { cite: 3 }, { cite: 4 }],
@@ -108,7 +108,7 @@ export const SLIDES: readonly Slide[] = [
     title: 'It already works: a Dutch business account case runs live in Angular',
     items: [
       { title: ['Business Account Opening'], body: ['Built in Pega, rendered live in this Angular app.'], tag: 'Live' },
-      { title: ['Reusable Angular package'], body: ['Version 0.1.0 on npm, tested on every change, released automatically.'], tag: 'Published' },
+      { title: ['Reusable Angular package'], body: [`Version ${PACKAGE_VERSION} on npm, tested on every change, released automatically.`], tag: 'Published' },
       { title: ['Six-step AI workflow'], body: ['Spec, tests, accessibility, verify, review, release. These slides were built with it.'], tag: 'In use' },
       { title: ['Custom field publishing'], body: ['An AI-built KvK field, timed against a hand-built baseline of ', { placeholder: 'baseline hours' }, '.'], tag: 'In progress' }
     ],
@@ -122,7 +122,7 @@ export const SLIDES: readonly Slide[] = [
       { title: ['55.8% faster'], body: ['One bounded task in a controlled experiment.', { cite: 5 }] },
       { title: ['About 21% faster'], body: ['Google engineers, enterprise task, randomised controlled trial.', { cite: 6 }] },
       { title: ['19% slower'], body: ['Experienced developers in mature codebases, who believed they were faster.', { cite: 7 }] },
-      { title: ['30% distrust AI code'], body: ['Even though 90% of technology professionals use AI at work.', { cite: 8 }] }
+      { title: ['30% barely trust AI code'], body: ['They report little or no trust, though 90% of technology professionals use AI at work.', { cite: 8 }] }
     ],
     footnote: ['DORA 2025 calls AI an amplifier of the delivery system around it.', { cite: 8 }, ' So we built the system first: tests, accessibility checks, verification and review.']
   },
@@ -133,7 +133,7 @@ export const SLIDES: readonly Slide[] = [
     items: [
       {
         title: ['European Accessibility Act'],
-        body: ['Applies to consumer banking since 28 June 2025, via WCAG 2.1 AA.', { cite: 9 }, { cite: 11 }, ' Every field gets an accessibility review before it ships.']
+        body: ['Applies to consumer banking since 28 June 2025, via WCAG 2.1 AA.', { cite: 9 }, { cite: 10 }, { cite: 11 }, ' Every field gets an accessibility review before it ships.']
       },
       {
         title: ['DORA'],

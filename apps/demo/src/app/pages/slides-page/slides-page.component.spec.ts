@@ -122,12 +122,14 @@ describe('SlidesPageComponent', () => {
     };
     await press('f');
     expect(calls).toBe(1);
+    await press('F'); // Caps Lock
+    expect(calls).toBe(2);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', ctrlKey: true, bubbles: true }));
     const input = document.createElement('input');
     document.body.appendChild(input);
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', bubbles: true }));
     input.remove();
-    expect(calls).toBe(1);
+    expect(calls).toBe(2);
   });
 
   it('ignores Shift with arrow keys', async () => {

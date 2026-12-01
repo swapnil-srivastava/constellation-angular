@@ -23,7 +23,7 @@
             }
           </ol>
         } @else {
-          <ul [class]="s.layout === 'figures' ? 'figures' : 'cards'" [style.--cols]="s.items.length % 3 === 0 ? 3 : s.items.length">
+          <ul [class]="s.layout === 'figures' ? 'figures' : 'cards'" [style.--cols]="s.items.length <= 4 ? s.items.length : 3">
             @for (item of s.items; track $index) {
               <li>
                 @if (item.tag) {
