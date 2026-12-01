@@ -103,6 +103,33 @@ describe('SlidesPageComponent', () => {
     expect(live()).toBe(`Slide 3 of ${SLIDES.length}: ${SLIDES[2].title}`);
   });
 
+  it('renders flow steps, big figures and a link to the live case', async () => {
+    await open(`/slides/${SLIDES.findIndex(s => s.layout === 'flow') + 1}`);
+    expect(el.querySelectorAll('ol.flow > li').length).toBeGreaterThan(1);
+    await open(`/slides/${SLIDES.findIndex(s => s.layout === 'figures') + 1}`);
+    expect(el.querySelectorAll('.figures li').length).toBeGreaterThan(1);
+    await open(`/slides/${SLIDES.findIndex(s => s.link) + 1}`);
+    expect(el.querySelector('.slide a.cta')?.getAttribute('href')).toBe('/');
+  });
+
+  it('toggles full screen with F, but not with modifiers or while typing', async () => {
+    await open('/slides');
+    const deck = el.querySelector('.deck') as HTMLElement;
+    let calls = 0;
+    deck.requestFullscreen = () => {
+      calls++;
+      return Promise.resolve();
+    };
+    await press('f');
+    expect(calls).toBe(1);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', ctrlKey: true, bubbles: true }));
+    const input = document.createElement('input');
+    document.body.appendChild(input);
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', bubbles: true }));
+    input.remove();
+    expect(calls).toBe(1);
+  });
+
   it('ignores Shift with arrow keys', async () => {
     await open('/slides');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', shiftKey: true, bubbles: true }));
