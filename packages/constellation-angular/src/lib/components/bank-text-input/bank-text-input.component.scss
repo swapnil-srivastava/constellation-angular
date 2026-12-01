@@ -29,9 +29,9 @@ $gap: var(--cx-field-gap, 24px);
   margin-block-end: $gap;
 }
 
-// No gap after the last field of a region, nor where the container already spaces
-// its items: SDK editable tables and list-view filter grids (row-gap 1rem).
-:host(:last-child) .bank-field,
+// No gap where the container already spaces its items: SDK editable tables and
+// list-view filter grids (row-gap 1rem). (No :last-child rule: the SDK renders every
+// field as the only child of its own component-mapper, so it would match them all.)
 :host-context(.mat-mdc-table) .bank-field,
 :host-context([class*='psdk-grid-filter']) .bank-field {
   margin-block-end: 0;
