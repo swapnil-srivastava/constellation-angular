@@ -2,15 +2,16 @@
 
 Requirement IDs: CX-06 (override an SDK component), CX-08 (accessible fields)
 
-Status: draft, waiting for Swapnil's go (2026-12-01).
+Status: approved by Swapnil 2026-12-01; built.
 
 ## What is replaced
 - SDK component key: `TextInput`
-- Override component: `BankTextInputComponent` in `packages/constellation-angular/src/lib/components/text-input/`
+- Override component: `BankTextInputComponent` in `packages/constellation-angular/src/lib/components/bank-text-input/`
 - Mapped in the package, not the demo app: a new `packageComponentMap` in
   `packages/constellation-angular/src/lib/component-map.ts`. The bootstrap service passes
   `{ ...packageComponentMap, ...options.localComponentMap }` to `getSdkComponentMap`, so an
-  app can still replace `TextInput` with its own component.
+  app can still replace `TextInput` with its own component, or turn the package's
+  overrides off with `provideConstellation({ useBuiltInOverrides: false })`.
 - Package version 0.1.0 → 0.2.0 (`feat`).
 
 ## Visual reference
@@ -33,11 +34,11 @@ field uses the system sans-serif stack (no web font download).
 ## Mapping
 | SDK / Pega prop | Field part | Notes |
 | --- | --- | --- |
-| label | `<label for>` inside the box | always visible |
+| label | `<label for>` inside the box | visible; visually hidden (still read out) when `hideLabel` is set, like the SDK |
 | value | `<input>` value | |
 | required | `required` + `*` marker | |
 | disabled | `FieldBase` disables `fieldControl` | disabled tokens |
-| readOnly / no form | `FieldValueList` | read-only text |
+| readOnly / no form | SDK `Text` | read-only text, same as the SDK's TextInput |
 | displayMode | `FieldValueList` | `DISPLAY_ONLY`, `STACKED_LARGE_VAL` |
 | helperText | text under the box | linked by `aria-describedby` |
 | validation message | error text under the box | `aria-invalid`, linked by `aria-describedby` |

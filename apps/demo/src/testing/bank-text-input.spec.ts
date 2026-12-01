@@ -57,6 +57,17 @@ describe('BankTextInputComponent', () => {
     expect(el.querySelector('.bank-field')?.classList).toContain('bank-field--filled');
   });
 
+  it('follows a value that arrives later from the store', async () => {
+    const { fixture, el, pConn, input } = await render({ label: 'Company name', value: '' });
+    expect(el.querySelector('.bank-field')?.classList).not.toContain('bank-field--filled');
+    pConn.setConfig({ value: 'ACME BV' });
+    fixture.componentInstance.updateSelf();
+    fixture.changeDetectorRef.markForCheck();
+    await fixture.whenStable();
+    expect(input()!.value).toBe('ACME BV');
+    expect(el.querySelector('.bank-field')?.classList).toContain('bank-field--filled');
+  });
+
   it('shows the placeholder and test id', async () => {
     const { input } = await render({ label: 'IBAN', placeholder: 'NL00 BANK 0123 4567 89', testId: 'iban-1' });
     expect(input()!.placeholder).toBe('NL00 BANK 0123 4567 89');
@@ -167,6 +178,10 @@ describe('package component map', () => {
     class AppTextInput {}
     const map = buildComponentMap({ TextInput: AppTextInput });
     expect(map['TextInput']).toBe(AppTextInput);
+  });
+
+  it('can turn the package overrides off', () => {
+    expect(buildComponentMap({}, false)['TextInput']).toBeUndefined();
   });
 
   it('keeps the package map when the app has none', () => {

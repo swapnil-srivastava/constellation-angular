@@ -34,14 +34,14 @@ bootstrapApplication(AppComponent, {
 
 | API | Purpose |
 | --- | --- |
-| `provideConstellation(options)` | `sdkConfig` (skip the sdk-config.json fetch), `localComponentMap` (custom and override components), `mashupRootId`, `appName`. |
+| `provideConstellation(options)` | `sdkConfig` (skip the sdk-config.json fetch), `localComponentMap` (custom and override components), `useBuiltInOverrides` (default true), `mashupRootId`, `appName`. |
 | `<cx-embed-case>` | Inputs `caseType`, `startingFields`, `pageName` (default `pyEmbedAssignment`). Outputs `started`, `cancelled`, `completed`, `failed`. |
 | `ConstellationBootstrapService.start()` | Login + PCore bootstrap once per page; resolves the root PConnect. |
 | `packageComponentMap` | Overrides this package maps by default (see below). |
 
 ## Built-in overrides
 
-The package maps these Pega components to its own versions. Your `localComponentMap` is applied after them, so a key there replaces the package's component.
+The package maps these Pega components to its own versions. Your `localComponentMap` is applied after them, so a key there replaces the package's component. To use only Pega's components, pass `provideConstellation({ useBuiltInOverrides: false })`.
 
 | Pega component | Package component | Look |
 | --- | --- | --- |

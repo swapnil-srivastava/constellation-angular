@@ -70,6 +70,8 @@ apps/demo/src/app/components/<kebab-name>/
   README.md                       # what it does, config props, states
 ```
 
+Overrides the npm package ships by default (only when the repo owner explicitly asks for a package change) live in `packages/constellation-angular/src/lib/components/<kebab-name>/` with selector prefix `cx-`, are registered in `packages/constellation-angular/src/lib/component-map.ts`, and keep their spec in `apps/demo/src/testing/` because the package has no test runner.
+
 Class names end in `Component`. Override components are named after what they replace, for example `DsTextInputComponent` in `ds-text-input/`.
 
 ## Tests

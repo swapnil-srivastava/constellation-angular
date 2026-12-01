@@ -52,7 +52,7 @@ export class ConstellationBootstrapService {
       win.PCore!.onPCoreReady(async renderObj => {
         try {
           compareSdkPCoreVersions();
-          await getSdkComponentMap(buildComponentMap(this.options.localComponentMap));
+          await getSdkComponentMap(buildComponentMap(this.options.localComponentMap, this.options.useBuiltInOverrides ?? true));
           // Required so PConnect.createComponent returns the c11n environment
           win.PCore!.registerComponentCreator(c11nEnv => c11nEnv);
           resolve(renderObj.props.getPConnect());

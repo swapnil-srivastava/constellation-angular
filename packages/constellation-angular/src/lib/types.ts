@@ -43,6 +43,11 @@ export interface ConstellationOptions {
    * (same role as sdk-local-component-map.ts in the Angular SDK).
    */
   localComponentMap?: LocalComponentMap;
+  /**
+   * Map this package's own overrides (see `packageComponentMap`, e.g. the bank-style
+   * `TextInput`). Defaults to true. Set false to use only Pega's components and your map.
+   */
+  useBuiltInOverrides?: boolean;
   /** Root id passed to the bootstrap shell's loadMashup. Defaults to 'app-root'. */
   mashupRootId?: string;
   /**

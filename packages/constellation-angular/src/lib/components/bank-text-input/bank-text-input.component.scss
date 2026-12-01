@@ -16,7 +16,6 @@
   --cx-field-disabled: #bbb;
 
   display: block;
-  margin-block-end: 16px;
   font-family: var(--cx-field-font);
 }
 
@@ -41,6 +40,10 @@
 
   &:focus-within {
     border-color: var(--cx-field-border-active);
+  }
+
+  // Keyboard focus: a 3px ring outside the box, as in the reference.
+  &:has(.bank-field__input:focus-visible) {
     box-shadow: 0 0 0 3px var(--cx-field-focus-ring);
     // Forced-colors mode drops box-shadow but paints this outline, so focus stays visible.
     outline: 2px solid transparent;

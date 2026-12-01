@@ -34,6 +34,11 @@ export class BankTextInputComponent extends FieldBase {
     this.updateComponentCommonProperties(this.configProps$);
     const { value } = this.configProps$;
     this.value$ = value;
+    // FieldBase sets the control once in ngOnInit; keep it in step with later store
+    // updates so the filled state and validation see the value that is shown.
+    if (this.fieldControl.value !== (value ?? '')) {
+      this.fieldControl.setValue(value ?? '', { emitEvent: false });
+    }
   }
 
   /** Errors show once the field was left (or the server flagged it), like the SDK's mat-error. */
@@ -47,7 +52,7 @@ export class BankTextInputComponent extends FieldBase {
   }
 
   protected get filled(): boolean {
-    const value = this.fieldControl.value;
+    const value: unknown = this.fieldControl.value;
     return value !== null && value !== undefined && `${value}` !== '';
   }
 
