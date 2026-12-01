@@ -1,48 +1,75 @@
 // Tokens only (--mat-sys-*), so the configured theme shows through.
+// Each slide is a 16:9 frame whose type scales with its own width (cqi), like a real deck.
 :host {
   display: block;
-  max-width: 1200px;
+  max-width: 1600px;
   margin: 0 auto;
 }
 
 .deck {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  gap: 8px;
   background: var(--mat-sys-background);
   color: var(--mat-sys-on-background);
 }
 
-.deck:fullscreen {
-  justify-content: center;
-  padding: 3vh 4vw;
-  overflow: auto;
-}
-
 .slide {
+  // Fits the window: the header, page padding and the control bar take about 200px.
+  width: min(100%, calc((100dvh - 200px) * 16 / 9));
+  min-width: min(100%, 640px);
+  aspect-ratio: 16 / 9;
   box-sizing: border-box;
-  min-height: min(70vh, 675px);
-  padding: clamp(20px, 4vw, 56px);
-  background: var(--mat-sys-surface-container-low);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  background: var(--mat-sys-surface-container-lowest);
   color: var(--mat-sys-on-surface);
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--mat-sys-corner-large);
+  box-shadow: var(--mat-sys-level2);
   overflow-wrap: anywhere;
 }
 
-.deck:fullscreen .slide {
-  min-height: 82vh;
+.deck:fullscreen {
+  // safe: a slide taller than the screen keeps its top reachable.
+  justify-content: safe center;
+  padding: 16px;
+  overflow: auto;
+
+  .slide {
+    // The control bar (about 60px), the gap and the padding must fit, or paging keys fall back to scrolling.
+    width: min(100%, calc((100dvh - 120px) * 16 / 9));
+    box-shadow: none;
+  }
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4.5cqi 5.5cqi 2cqi;
 }
 
 .kicker {
   font: var(--mat-sys-title-medium);
+  font-size: max(0.875rem, 1.45cqi);
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--mat-sys-primary);
-  margin: 0 0 12px;
+  margin: 0 0 1.2cqi;
 }
 
 h1 {
   font: var(--mat-sys-display-small);
-  margin: 0 0 24px;
+  font-size: max(1.5rem, 3.3cqi);
+  line-height: 1.15;
+  font-weight: 500;
+  max-width: 34ch;
+  margin: 0 0 3cqi;
+  text-wrap: balance;
 }
 
 h1:focus {
@@ -56,74 +83,152 @@ h1:focus-visible {
 
 .lead {
   font: var(--mat-sys-headline-small);
+  font-size: max(1.125rem, 2cqi);
+  line-height: 1.4;
   color: var(--mat-sys-on-surface-variant);
-  max-width: 60ch;
-  margin: 0 0 24px;
+  max-width: 48ch;
+  margin: 0;
 }
 
-.items,
-.figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  list-style: none;
+h2 {
+  font: var(--mat-sys-title-large);
+  font-size: max(1rem, 1.85cqi);
+  line-height: 1.25;
+  font-weight: 500;
+  margin: 0 0 0.8cqi;
+}
+
+li p {
+  font: var(--mat-sys-body-large);
+  font-size: max(0.875rem, 1.45cqi);
+  line-height: 1.45;
+  color: var(--mat-sys-on-surface-variant);
   margin: 0;
+}
+
+// Cards and big figures: one row of up to four, or rows of three.
+.cards,
+.figures {
+  --cols: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 1.6cqi;
+  list-style: none;
+  margin: auto 0;
   padding: 0;
 
   li {
-    padding: 16px;
-    background: var(--mat-sys-surface);
-    border: 1px solid var(--mat-sys-outline-variant);
+    padding: 2cqi;
+    background: var(--mat-sys-surface-container-low);
     border-radius: var(--mat-sys-corner-medium);
+    border-top: 0.4cqi solid var(--mat-sys-primary);
   }
-
-  h2 {
-    font: var(--mat-sys-title-large);
-    margin: 0 0 8px;
-  }
-
-  p {
-    font: var(--mat-sys-body-large);
-    margin: 0;
-  }
-}
-
-.items.many {
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
 .figures h2 {
-  font: var(--mat-sys-headline-medium);
+  font: var(--mat-sys-display-small);
+  font-size: max(1.5rem, 3cqi);
+  line-height: 1.1;
+  font-weight: 500;
   color: var(--mat-sys-primary);
+  margin-bottom: 1.2cqi;
 }
 
 .tag {
   display: inline-block;
   font: var(--mat-sys-label-large);
+  font-size: max(0.8125rem, 1.15cqi);
   background: var(--mat-sys-secondary-container);
   color: var(--mat-sys-on-secondary-container);
   border-radius: 999px;
-  padding: 2px 12px;
-  margin-bottom: 8px;
+  padding: 0.2cqi 1cqi;
+  margin-bottom: 1cqi;
+}
+
+// Numbered steps joined by arrows.
+.flow {
+  --steps: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+  gap: 3cqi;
+  list-style: none;
+  margin: auto 0;
+  padding: 0;
+
+  li {
+    position: relative;
+  }
+
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    // Follows the step circle, which stops shrinking at 2.25rem.
+    top: max(2.2cqi, 1.125rem);
+    left: max(5.4cqi, 2.25rem + 1cqi);
+    right: -2.4cqi;
+    border-top: 0.25cqi solid var(--mat-sys-outline-variant);
+  }
+
+  li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: calc(max(2.2cqi, 1.125rem) - 0.8cqi + 0.125cqi);
+    right: -2.6cqi;
+    border: 0.8cqi solid transparent;
+    border-left: 1.1cqi solid var(--mat-sys-outline-variant);
+    border-right: 0;
+  }
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  width: 4.4cqi;
+  height: 4.4cqi;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  margin-bottom: 1.6cqi;
+  border-radius: 50%;
+  font: var(--mat-sys-title-large);
+  font-size: max(1rem, 1.8cqi);
+  font-weight: 500;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
 }
 
 .footnote {
   font: var(--mat-sys-body-large);
-  max-width: 75ch;
-  margin: 20px 0 0;
-  padding-left: 16px;
-  border-left: 4px solid var(--mat-sys-primary);
+  font-size: max(0.875rem, 1.5cqi);
+  line-height: 1.45;
+  max-width: 70ch;
+  margin: 2cqi 0 0;
+  padding-left: 1.4cqi;
+  border-left: 0.4cqi solid var(--mat-sys-primary);
+}
+
+.cta {
+  align-self: flex-start;
+  font: var(--mat-sys-label-large);
+  font-size: max(0.875rem, 1.35cqi);
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  border-radius: 999px;
+  padding: 1cqi 2.4cqi;
+  text-decoration: none;
+  margin-top: 2cqi;
 }
 
 .sources {
   font: var(--mat-sys-body-medium);
-  padding-left: 24px;
+  font-size: max(0.8125rem, 1.05cqi);
+  line-height: 1.35;
+  padding-left: 2cqi;
   margin: 0;
-  columns: 2 360px;
-  column-gap: 32px;
+  columns: 2;
+  column-gap: 3cqi;
 
   li {
-    margin-bottom: 6px;
+    margin-bottom: 0.5cqi;
     break-inside: avoid;
   }
 
@@ -132,11 +237,86 @@ h1:focus-visible {
   }
 }
 
+.layout-sources h1 {
+  margin-bottom: 1.5cqi;
+}
+
+// Title and ask slides carry the brand colour.
+.layout-title,
+.layout-ask {
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  border-color: var(--mat-sys-primary);
+
+  .kicker,
+  .lead,
+  li p,
+  .slide-footer {
+    color: var(--mat-sys-on-primary);
+  }
+
+  h1:focus-visible {
+    outline-color: var(--mat-sys-on-primary);
+  }
+}
+
+.layout-title {
+  .body {
+    justify-content: center;
+  }
+
+  h1 {
+    font-size: max(2rem, 4.6cqi);
+    max-width: 22ch;
+  }
+}
+
+.layout-ask {
+  .step {
+    background: var(--mat-sys-on-primary);
+    color: var(--mat-sys-primary);
+  }
+
+  .flow li:not(:last-child)::after {
+    border-top-color: var(--mat-sys-on-primary);
+  }
+
+  .flow li:not(:last-child)::before {
+    border-left-color: var(--mat-sys-on-primary);
+  }
+}
+
+.slide-footer {
+  display: flex;
+  align-items: center;
+  gap: 2cqi;
+  padding: 0 5.5cqi 2.2cqi;
+  font: var(--mat-sys-label-medium);
+  font-size: max(0.75rem, 1cqi);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.progress {
+  flex: 1;
+  height: 0.3cqi;
+  min-height: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 20%, transparent);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: currentColor;
+  }
+}
+
 // Sticky, so Next and Previous stay in view on short screens and after the router scrolls to the top.
 .controls {
   position: sticky;
   bottom: 0;
   z-index: 1;
+  align-self: stretch;
   padding: 8px 0;
   background: var(--mat-sys-background);
   display: flex;
@@ -157,7 +337,7 @@ h1:focus-visible {
   cursor: pointer;
 }
 
-.controls button[aria-disabled="true"] {
+.controls button[aria-disabled='true'] {
   color: var(--mat-sys-on-surface-variant);
   border-color: var(--mat-sys-outline-variant);
   cursor: default;
@@ -176,24 +356,17 @@ h1:focus-visible {
 .hint {
   font: var(--mat-sys-body-medium);
   color: var(--mat-sys-on-surface-variant);
-  margin: 0;
-}
-
-.cta {
-  display: inline-block;
-  font: var(--mat-sys-label-large);
-  background: var(--mat-sys-primary);
-  color: var(--mat-sys-on-primary);
-  border-radius: 999px;
-  padding: 12px 24px;
-  text-decoration: none;
-  margin-top: 20px;
 }
 
 a:focus-visible,
 .controls button:focus-visible {
   outline: 2px solid var(--mat-sys-primary);
   outline-offset: 2px;
+}
+
+.layout-title a:focus-visible,
+.layout-ask a:focus-visible {
+  outline-color: var(--mat-sys-on-primary);
 }
 
 .visually-hidden {
@@ -208,12 +381,43 @@ a:focus-visible,
   border: 0;
 }
 
-.title-slide {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+// Phones: drop the 16:9 frame and stack everything.
+@media (max-width: 700px) {
+  .slide {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: auto;
+  }
 
-  h1 {
-    font: var(--mat-sys-display-medium);
+  .body {
+    padding: 20px 16px;
+  }
+
+  .cards,
+  .figures,
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+
+    li {
+      padding: 12px;
+    }
+  }
+
+  .flow li::before,
+  .flow li::after {
+    display: none;
+  }
+
+  .sources {
+    columns: 1;
+  }
+
+  .slide-footer {
+    padding: 0 16px 16px;
+  }
+
+  .hint {
+    display: none;
   }
 }

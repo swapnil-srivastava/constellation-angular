@@ -1,56 +1,72 @@
 <div #deck class="deck">
-  <section class="slide" [class.title-slide]="index() === 1" aria-roledescription="slide" [attr.aria-label]="index() + ' of ' + total">
-    @let s = slide();
-    @if (s.kicker) {
-      <p class="kicker">{{ s.kicker }}</p>
-    }
-    <h1 tabindex="-1">{{ s.title }}</h1>
-    @if (s.lead) {
-      <p class="lead"><app-rich-text [parts]="s.lead" [links]="false" /></p>
-    }
-    @if (s.items) {
-      <ul class="items" [class.many]="s.items.length > 4">
-        @for (item of s.items; track item.title) {
-          <li>
-            @if (item.tag) {
-              <span class="tag"><span class="visually-hidden">Status: </span>{{ item.tag }}</span>
+  @let s = slide();
+  <section [class]="'slide layout-' + s.layout" aria-roledescription="slide" [attr.aria-label]="index() + ' of ' + total">
+    <div class="body">
+      @if (s.kicker) {
+        <p class="kicker">{{ s.kicker }}</p>
+      }
+      <h1 tabindex="-1">{{ s.title }}</h1>
+      @if (s.lead) {
+        <p class="lead"><app-rich-text [parts]="s.lead" [links]="false" /></p>
+      }
+      @if (s.items) {
+        @if (s.layout === 'flow' || s.layout === 'ask') {
+          <ol class="flow" [style.--steps]="s.items.length">
+            @for (item of s.items; track $index) {
+              <li>
+                <span class="step" aria-hidden="true">{{ $index + 1 }}</span>
+                <h2><app-rich-text [parts]="item.title" [links]="false" /></h2>
+                @if (item.body) {
+                  <p><app-rich-text [parts]="item.body" [links]="false" /></p>
+                }
+              </li>
             }
-            <h2>{{ item.title }}</h2>
-            <p><app-rich-text [parts]="item.body" [links]="false" /></p>
-          </li>
+          </ol>
+        } @else {
+          <ul [class]="s.layout === 'figures' ? 'figures' : 'cards'" [style.--cols]="s.items.length <= 4 ? s.items.length : 3">
+            @for (item of s.items; track $index) {
+              <li>
+                @if (item.tag) {
+                  <span class="tag"><span class="visually-hidden">Status: </span>{{ item.tag }}</span>
+                }
+                <h2><app-rich-text [parts]="item.title" [links]="false" /></h2>
+                @if (item.body) {
+                  <p><app-rich-text [parts]="item.body" [links]="false" /></p>
+                }
+              </li>
+            }
+          </ul>
         }
-      </ul>
-    }
-    @if (s.figures) {
-      <ul class="figures">
-        @for (f of s.figures; track f.title) {
-          <li>
-            <h2>{{ f.title }}</h2>
-            <p><app-rich-text [parts]="f.body" [links]="false" /></p>
-          </li>
-        }
-      </ul>
-    }
-    @if (s.footnote) {
-      <p class="footnote"><app-rich-text [parts]="s.footnote" [links]="false" /></p>
-    }
-    @if (s.sources) {
-      <ol class="sources">
-        @for (src of sources; track src.id) {
-          <li><a [href]="src.url">{{ src.title }}</a>. {{ src.publisher }}, {{ src.date }}.</li>
-        }
-      </ol>
-      <a class="cta" routerLink="/">Open the live case</a>
-    }
+      }
+      @if (s.footnote) {
+        <p class="footnote"><app-rich-text [parts]="s.footnote" [links]="false" /></p>
+      }
+      @if (s.link) {
+        <a class="cta" [routerLink]="s.link.href">{{ s.link.label }}</a>
+      }
+      @if (s.layout === 'sources') {
+        <ol class="sources">
+          @for (src of sources; track src.id) {
+            <li><a [href]="src.url">{{ src.title }}</a>. {{ src.publisher }}, {{ src.date }}.</li>
+          }
+        </ol>
+        <a class="cta" routerLink="/">Open the live case</a>
+      }
+    </div>
+    <footer class="slide-footer" aria-hidden="true">
+      <span>Why AI for Pega</span>
+      <span class="progress"><span [style.width.%]="(index() / total) * 100"></span></span>
+      <span>{{ index() }} / {{ total }}</span>
+    </footer>
   </section>
 
   <nav class="controls" aria-label="Slides">
     <button type="button" (click)="go(index() - 1)" [attr.aria-disabled]="index() === 1">Previous</button>
     <span class="counter">{{ index() }} of {{ total }}</span>
     <button type="button" (click)="go(index() + 1)" [attr.aria-disabled]="index() === total">Next</button>
+    <span class="hint">Arrow keys move, F for full screen</span>
     <button type="button" class="fullscreen" (click)="toggleFullscreen()">{{ fullscreen() ? 'Exit full screen' : 'Full screen' }}</button>
   </nav>
   <!-- Focus stays on the control the presenter used, so announce the new slide here. -->
   <p class="visually-hidden" aria-live="polite">{{ announcement() }}</p>
-  <p class="hint">Use the arrow keys, Page Up and Page Down, or Home and End to move between slides.</p>
 </div>
