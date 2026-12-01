@@ -13,6 +13,11 @@ import {
 import { MatButtonModule } from '@angular/material/button';
 import { EmbedCaseComponent } from '@swapnil-srivastava/constellation-angular';
 
+/**
+ * Read once when the app loads, so the override survives in-app navigation (the nav links drop the query string).
+ */
+const INITIAL_CASE_TYPE = new URLSearchParams(window.location.search).get('caseType') ?? '';
+
 type Status = 'idle' | 'running' | 'cancelled' | 'completed' | 'failed';
 
 const COPY: Record<Status, { title: string; message: string }> = {
@@ -86,7 +91,7 @@ export class CasePageComponent {
    * Case type class to create. Empty uses PEGA_CASE_TYPE from sdk-config.json.
    * For quick tests you can override it in the URL: ?caseType=ORG-App-Work-MyCase
    */
-  readonly caseType = new URLSearchParams(window.location.search).get('caseType') ?? '';
+  readonly caseType = INITIAL_CASE_TYPE;
   readonly status = signal<Status>('idle');
   protected readonly copy = computed(() => COPY[this.status()]);
 
@@ -104,6 +109,11 @@ export class CasePageComponent {
       }
       afterNextRender(() => this.heading()?.nativeElement.focus(), { injector: this.injector });
     });
+  }
+
+  /** Used by the route guard: leaving while a case runs would drop the case from this screen. */
+  canLeave(): boolean {
+    return this.status() !== 'running' || window.confirm('Leave this case? The screen you are on will be closed.');
   }
 
   start(): void {

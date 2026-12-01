@@ -99,7 +99,10 @@ export class AppComponent {
           return;
         }
         if (e.urlAfterRedirects.includes('#')) return; // fragment links scroll to their target instead
-        afterNextRender(() => (this.main().nativeElement.querySelector('h1') as HTMLElement | null)?.focus(), { injector: this.injector });
+        // preventScroll keeps the position the router restores on Back and Forward.
+        afterNextRender(() => (this.main().nativeElement.querySelector('h1') as HTMLElement | null)?.focus({ preventScroll: true }), {
+          injector: this.injector
+        });
       });
   }
 

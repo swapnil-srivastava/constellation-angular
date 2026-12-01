@@ -100,4 +100,14 @@ describe('CasePageComponent', () => {
     expect(heading()?.textContent).toContain('Your case');
     expect(document.activeElement).toBe(heading());
   });
+
+  it('lets the user leave freely unless a case is running, then asks first', async () => {
+    expect(fixture.componentInstance.canLeave()).toBe(true);
+    fixture.componentInstance.start();
+    await fixture.whenStable();
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    expect(fixture.componentInstance.canLeave()).toBe(false);
+    expect(confirm).toHaveBeenCalledOnce();
+    confirm.mockRestore();
+  });
 });
