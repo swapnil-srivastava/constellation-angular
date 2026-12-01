@@ -1,0 +1,56 @@
+<div #deck class="deck">
+  <section class="slide" [class.title-slide]="index() === 1" aria-roledescription="slide" [attr.aria-label]="index() + ' of ' + total">
+    @let s = slide();
+    @if (s.kicker) {
+      <p class="kicker">{{ s.kicker }}</p>
+    }
+    <h1 tabindex="-1">{{ s.title }}</h1>
+    @if (s.lead) {
+      <p class="lead"><app-rich-text [parts]="s.lead" [links]="false" /></p>
+    }
+    @if (s.items) {
+      <ul class="items" [class.many]="s.items.length > 4">
+        @for (item of s.items; track item.title) {
+          <li>
+            @if (item.tag) {
+              <span class="tag"><span class="visually-hidden">Status: </span>{{ item.tag }}</span>
+            }
+            <h2>{{ item.title }}</h2>
+            <p><app-rich-text [parts]="item.body" [links]="false" /></p>
+          </li>
+        }
+      </ul>
+    }
+    @if (s.figures) {
+      <ul class="figures">
+        @for (f of s.figures; track f.title) {
+          <li>
+            <h2>{{ f.title }}</h2>
+            <p><app-rich-text [parts]="f.body" [links]="false" /></p>
+          </li>
+        }
+      </ul>
+    }
+    @if (s.footnote) {
+      <p class="footnote"><app-rich-text [parts]="s.footnote" [links]="false" /></p>
+    }
+    @if (s.sources) {
+      <ol class="sources">
+        @for (src of sources; track src.id) {
+          <li><a [href]="src.url">{{ src.title }}</a>. {{ src.publisher }}, {{ src.date }}.</li>
+        }
+      </ol>
+      <a class="cta" routerLink="/">Open the live case</a>
+    }
+  </section>
+
+  <nav class="controls" aria-label="Slides">
+    <button type="button" (click)="go(index() - 1)" [attr.aria-disabled]="index() === 1">Previous</button>
+    <span class="counter">{{ index() }} of {{ total }}</span>
+    <button type="button" (click)="go(index() + 1)" [attr.aria-disabled]="index() === total">Next</button>
+    <button type="button" class="fullscreen" (click)="toggleFullscreen()">Full screen</button>
+  </nav>
+  <!-- Focus stays on the control the presenter used, so announce the new slide here. -->
+  <p class="visually-hidden" aria-live="polite">Slide {{ index() }} of {{ total }}: {{ slide().title }}</p>
+  <p class="hint">Use the arrow keys, Page Up and Page Down, or Home and End to move between slides.</p>
+</div>

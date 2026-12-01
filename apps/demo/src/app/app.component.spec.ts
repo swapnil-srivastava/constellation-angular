@@ -34,6 +34,7 @@ describe('AppComponent (shell)', () => {
     expect(el.querySelector('header nav')?.getAttribute('aria-label')).toBeTruthy();
     expect(link('Live case')?.getAttribute('href')).toBe('/');
     expect(link('Why AI for Pega')?.getAttribute('href')).toBe('/story');
+    expect(link('Slides')?.getAttribute('href')).toBe('/slides');
   });
 
   it('marks the active link with aria-current', () => {

@@ -2,7 +2,10 @@
   <p class="eyebrow">{{ hero.eyebrow }}</p>
   <h1 tabindex="-1">{{ hero.title }}</h1>
   <p class="lead"><app-rich-text [parts]="hero.lead" /></p>
-  <a class="cta" routerLink="/">See the live case</a>
+  <div class="actions">
+    <a class="cta" routerLink="/">See the live case</a>
+    <a class="cta secondary" routerLink="/slides">Present as slides</a>
+  </div>
 </div>
 
 <section aria-labelledby="problem">

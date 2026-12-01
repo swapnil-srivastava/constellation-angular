@@ -158,6 +158,18 @@ dd {
   margin-top: 16px;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta.secondary {
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-primary);
+  border: 1px solid var(--mat-sys-outline);
+}
+
 a:focus-visible,
 .sources li:focus-visible {
   outline: 2px solid var(--mat-sys-primary);
