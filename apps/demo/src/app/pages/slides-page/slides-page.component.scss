@@ -1,0 +1,219 @@
+// Tokens only (--mat-sys-*), so the configured theme shows through.
+:host {
+  display: block;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+}
+
+.deck:fullscreen {
+  justify-content: center;
+  padding: 3vh 4vw;
+  overflow: auto;
+}
+
+.slide {
+  box-sizing: border-box;
+  min-height: min(70vh, 675px);
+  padding: clamp(20px, 4vw, 56px);
+  background: var(--mat-sys-surface-container-low);
+  color: var(--mat-sys-on-surface);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--mat-sys-corner-large);
+  overflow-wrap: anywhere;
+}
+
+.deck:fullscreen .slide {
+  min-height: 82vh;
+}
+
+.kicker {
+  font: var(--mat-sys-title-medium);
+  color: var(--mat-sys-primary);
+  margin: 0 0 12px;
+}
+
+h1 {
+  font: var(--mat-sys-display-small);
+  margin: 0 0 24px;
+}
+
+h1:focus {
+  outline: none;
+}
+
+h1:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 4px;
+}
+
+.lead {
+  font: var(--mat-sys-headline-small);
+  color: var(--mat-sys-on-surface-variant);
+  max-width: 60ch;
+  margin: 0 0 24px;
+}
+
+.items,
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    padding: 16px;
+    background: var(--mat-sys-surface);
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: var(--mat-sys-corner-medium);
+  }
+
+  h2 {
+    font: var(--mat-sys-title-large);
+    margin: 0 0 8px;
+  }
+
+  p {
+    font: var(--mat-sys-body-large);
+    margin: 0;
+  }
+}
+
+.items.many {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.figures h2 {
+  font: var(--mat-sys-headline-medium);
+  color: var(--mat-sys-primary);
+}
+
+.tag {
+  display: inline-block;
+  font: var(--mat-sys-label-large);
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+  border-radius: 999px;
+  padding: 2px 12px;
+  margin-bottom: 8px;
+}
+
+.footnote {
+  font: var(--mat-sys-body-large);
+  max-width: 75ch;
+  margin: 20px 0 0;
+  padding-left: 16px;
+  border-left: 4px solid var(--mat-sys-primary);
+}
+
+.sources {
+  font: var(--mat-sys-body-medium);
+  padding-left: 24px;
+  margin: 0;
+  columns: 2 360px;
+  column-gap: 32px;
+
+  li {
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+
+  a {
+    color: var(--mat-sys-primary);
+  }
+}
+
+// Sticky, so Next and Previous stay in view on short screens and after the router scrolls to the top.
+.controls {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: 8px 0;
+  background: var(--mat-sys-background);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.controls button {
+  font: var(--mat-sys-label-large);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--mat-sys-outline);
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-primary);
+  cursor: pointer;
+}
+
+.controls button[aria-disabled="true"] {
+  color: var(--mat-sys-on-surface-variant);
+  border-color: var(--mat-sys-outline-variant);
+  cursor: default;
+}
+
+.controls .fullscreen {
+  margin-left: auto;
+}
+
+.counter {
+  font: var(--mat-sys-title-medium);
+  min-width: 5ch;
+  text-align: center;
+}
+
+.hint {
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+  margin: 0;
+}
+
+.cta {
+  display: inline-block;
+  font: var(--mat-sys-label-large);
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  border-radius: 999px;
+  padding: 12px 24px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+a:focus-visible,
+.controls button:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.title-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  h1 {
+    font: var(--mat-sys-display-medium);
+  }
+}

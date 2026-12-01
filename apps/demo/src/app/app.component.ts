@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 
-/** App shell: header nav and the routed page. Pages: case-page (/) and story-page (/story). */
+/** App shell: header nav and the routed page. Pages: case-page (/), story-page (/story) and slides-page (/slides/:n). */
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
@@ -15,6 +15,7 @@ import { filter } from 'rxjs';
       <nav aria-label="Main">
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Live case</a>
         <a routerLink="/story" routerLinkActive="active" ariaCurrentWhenActive="page">Why AI for Pega</a>
+        <a routerLink="/slides" routerLinkActive="active" ariaCurrentWhenActive="page">Slides</a>
       </nav>
     </header>
 
@@ -88,17 +89,22 @@ export class AppComponent {
   constructor() {
     // After an in-app navigation, move focus to the new page's heading so screen reader users hear it.
     let first = true;
+    let previous = '';
     inject(Router)
       .events.pipe(
         filter((e): e is NavigationEnd => e instanceof NavigationEnd),
         takeUntilDestroyed(inject(DestroyRef))
       )
       .subscribe(e => {
+        const from = previous;
+        previous = e.urlAfterRedirects;
         if (first) {
           first = false;
           return;
         }
         if (e.urlAfterRedirects.includes('#')) return; // fragment links scroll to their target instead
+        // Within the deck, focus stays on the control the presenter used; the deck announces the new slide itself.
+        if (isSlides(from) && isSlides(e.urlAfterRedirects)) return;
         // preventScroll keeps the position the router restores on Back and Forward.
         afterNextRender(() => (this.main().nativeElement.querySelector('h1') as HTMLElement | null)?.focus({ preventScroll: true }), {
           injector: this.injector
@@ -111,4 +117,8 @@ export class AppComponent {
     event.preventDefault();
     this.main().nativeElement.focus();
   }
+}
+
+function isSlides(url: string): boolean {
+  return url === '/slides' || url.startsWith('/slides/');
 }

@@ -8,7 +8,7 @@ import { Part, Rich, SOURCES } from './story-content';
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Kept on one line on purpose: line breaks here would add spaces before punctuation next to citations and placeholders.
   // prettier-ignore
-  template: `@for (part of parts(); track $index) {@if (citeOf(part); as id) {<sup><a class="cite" [href]="hrefOf(id)" (click)="goTo($event, id)" [attr.aria-label]="'Source ' + id + ': ' + titleOf(id)">[{{ id }}]</a></sup>} @else if (placeholderOf(part); as text) {<mark class="placeholder"><span class="visually-hidden">to be supplied: </span>[{{ text }}]</mark>} @else {{{ part }}}}`,
+  template: `@for (part of parts(); track $index) {@if (citeOf(part); as id) {@if (links()) {<sup><a class="cite" [href]="hrefOf(id)" (click)="goTo($event, id)" [attr.aria-label]="'Source ' + id + ': ' + titleOf(id)">[{{ id }}]</a></sup>} @else {<sup>[{{ id }}]</sup>}} @else if (placeholderOf(part); as text) {<mark class="placeholder"><span class="visually-hidden">to be supplied: </span>[{{ text }}]</mark>} @else {{{ part }}}}`,
   styles: `
     .cite {
       color: var(--mat-sys-primary);
@@ -42,6 +42,8 @@ import { Part, Rich, SOURCES } from './story-content';
 })
 export class RichTextComponent {
   readonly parts = input.required<Rich>();
+  /** Off on slides, where the sources have their own slide instead of an anchor on the page. */
+  readonly links = input(true);
 
   protected citeOf(part: Part): number | null {
     return typeof part === 'object' && 'cite' in part ? part.cite : null;

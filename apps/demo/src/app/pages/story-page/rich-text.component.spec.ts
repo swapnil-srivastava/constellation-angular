@@ -62,4 +62,11 @@ describe('RichTextComponent', () => {
     expect(mark?.querySelector('.visually-hidden')?.textContent).toBe('to be supplied: ');
     expect(mark?.textContent).toContain('[X days]');
   });
+
+  it('renders citations as plain numbers when links are off', async () => {
+    fixture.componentRef.setInput('links', false);
+    await render(['Claim.', { cite: 1 }]);
+    expect(el.querySelector('a')).toBeNull();
+    expect(el.querySelector('sup')?.textContent).toBe('[1]');
+  });
 });
