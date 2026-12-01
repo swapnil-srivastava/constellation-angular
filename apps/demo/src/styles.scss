@@ -1,5 +1,7 @@
 // Material theme + global styles the Pega SDK components expect
 @use '@swapnil-srivastava/constellation-angular/styles/constellation';
+// ASN colour palette as Material system tokens; must come after the package styles so .asn wins over .light.
+@use './asn-theme';
 
 .demo-header {
   display: flex;

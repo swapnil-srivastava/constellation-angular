@@ -1,0 +1,118 @@
+// ASN-style colour theme for the demo host app. Spec: docs/specs/2026-12-01-asn-colour-palette.md
+//
+// Colour values are taken from ASN Bank's public stylesheet (static.asn.nl/style/style.css,
+// @asn/style 1.0.6, light theme) and written here as our own Material system tokens.
+// Colours only: no ASN logo, font or shapes. Every page reads --mat-sys-* tokens, so
+// setting them on <body class="asn"> recolours the shell, the live case, /story and /slides.
+//
+// WCAG AA (checked in docs/specs/2026-12-01-asn-colour-palette.md):
+// text pairs are at least 4.5:1, outlines and focus rings at least 3:1.
+// The coral accent (#ed5d4c) is 3.3:1 on white, so it is never used for text.
+
+$green: #1f7d65; // buttons, headings, header bar
+$green-dark: #175c4a; // hover and pressed
+$green-light: #44b495; // primary on dark surfaces
+$green-pale: #72cab2;
+$mint: #ebf7f4; // header and panel tint
+$burgundy: #761234; // links, selected state, icons
+$burgundy-dark: #590e27; // link hover
+$pink: #f8d3df;
+$coral: #ed5d4c; // decorative accent only (3.3:1 on white)
+$coral-dark: #ce3531; // header link hover
+$cream: #fdf3e5; // highlighted panel
+$peach: #fadeb8;
+$text: #373737;
+$text-muted: #595959; // ASN uses #6e6e6e; darkened to stay 4.5:1 on grey surfaces
+$border: #8c8c8c;
+$border-light: #ddd;
+$grey-100: #f5f5f5;
+$grey-200: #eee;
+$grey-300: #e3e3e3;
+$toast: #272727;
+$error: #d21f1e;
+$error-bg: #ffeded;
+$success: #00880c;
+$warning: #f5a623;
+
+.asn {
+  // Primary: ASN green
+  --mat-sys-primary: #{$green};
+  --mat-sys-on-primary: #fff;
+  --mat-sys-primary-container: #{$mint};
+  --mat-sys-on-primary-container: #{$green-dark};
+  --mat-sys-inverse-primary: #{$green-light};
+  --mat-sys-primary-fixed: #{$mint};
+  --mat-sys-primary-fixed-dim: #{$green-pale};
+  --mat-sys-on-primary-fixed: #{$green-dark};
+  --mat-sys-on-primary-fixed-variant: #{$green};
+  --mat-sys-surface-tint: #{$green};
+
+  // Secondary: ASN burgundy (links, selection)
+  --mat-sys-secondary: #{$burgundy};
+  --mat-sys-on-secondary: #fff;
+  --mat-sys-secondary-container: #{$cream};
+  --mat-sys-on-secondary-container: #{$burgundy-dark};
+  --mat-sys-secondary-fixed: #{$pink};
+  --mat-sys-secondary-fixed-dim: #{$pink};
+  --mat-sys-on-secondary-fixed: #{$burgundy-dark};
+  --mat-sys-on-secondary-fixed-variant: #{$burgundy};
+
+  // Tertiary: ASN coral, in its darker shade so it can carry text
+  --mat-sys-tertiary: #{$coral-dark};
+  --mat-sys-on-tertiary: #fff;
+  --mat-sys-tertiary-container: #{$peach};
+  --mat-sys-on-tertiary-container: #{$text};
+  --mat-sys-tertiary-fixed: #{$peach};
+  --mat-sys-tertiary-fixed-dim: #{$coral};
+  --mat-sys-on-tertiary-fixed: #{$text};
+  --mat-sys-on-tertiary-fixed-variant: #{$coral-dark};
+
+  // Neutrals: white page, ASN greys
+  --mat-sys-background: #fff;
+  --mat-sys-on-background: #{$text};
+  --mat-sys-surface: #fff;
+  --mat-sys-surface-bright: #fff;
+  --mat-sys-surface-dim: #{$grey-200};
+  --mat-sys-surface-container-lowest: #fff;
+  --mat-sys-surface-container-low: #{$grey-100};
+  --mat-sys-surface-container: #{$grey-200};
+  --mat-sys-surface-container-high: #{$grey-300};
+  --mat-sys-surface-container-highest: #{$border-light};
+  --mat-sys-surface-variant: #{$grey-200};
+  --mat-sys-on-surface: #{$text};
+  --mat-sys-on-surface-variant: #{$text-muted};
+  --mat-sys-inverse-surface: #{$toast};
+  --mat-sys-inverse-on-surface: #fff;
+  --mat-sys-outline: #{$border};
+  --mat-sys-outline-variant: #{$border-light};
+  --mat-sys-shadow: #000;
+  --mat-sys-scrim: #000;
+  --mat-sys-neutral10: #{$toast};
+  --mat-sys-neutral-variant20: #{$toast};
+
+  // Error
+  --mat-sys-error: #{$error};
+  --mat-sys-on-error: #fff;
+  --mat-sys-error-container: #{$error-bg};
+  --mat-sys-on-error-container: #{$error};
+
+  // Variables the Pega SDK styles read (see the package's generate-theme-vars)
+  --app-primary-lightest-color: #{$mint};
+  --app-alert-error-color: #{$text};
+  --app-alert-error-border-color: #{$error};
+  --app-alert-warning-color: #{$text};
+  --app-alert-warning-border-color: #{$warning};
+  --app-alert-success-color: #{$text};
+  --app-alert-success-border-color: #{$success};
+  --app-alert-info-color: #{$text};
+  --app-alert-info-border-color: #{$warning};
+  --app-banner-text-color: #{$text};
+  --app-assignment-status-color: #{$text};
+  --app-details-status-color: #{$green-dark};
+  --app-details-status-background: #{$mint};
+  --app-table-header-background-color: #{$grey-100};
+  --app-divider-color: #{$border};
+  // Recolours the SDK's black SVG icons to ASN green (#1f7d65, within a few RGB units).
+  --app-primary-color-filter: invert(52%) sepia(2%) saturate(5285%) hue-rotate(114deg) brightness(85%) contrast(173%);
+  --app-primary-dark-color-filter: invert(23%) sepia(87%) saturate(7396%) hue-rotate(166deg) brightness(66%) contrast(82%);
+}
