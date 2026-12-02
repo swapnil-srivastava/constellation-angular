@@ -50,7 +50,7 @@ export const SLIDES: readonly Slide[] = [
       },
       {
         title: ['Delivery waits on a few people'],
-        body: ['At that pace one Angular developer ships four to eight custom fields a quarter, and every new journey queues behind them.']
+        body: ['At that pace a senior or junior developer ships four to eight fields a quarter, and every new journey queues behind them.']
       }
     ]
   },
@@ -151,8 +151,8 @@ export const SLIDES: readonly Slide[] = [
     title: 'From weeks per custom field by hand to minutes with AI',
     items: [
       { title: ['1 to 3 weeks'], body: ['Today: one custom field built by hand, from tech lead to junior developer.', { cite: 16 }] },
-      { title: ['Under 30 minutes'], body: ['With AI agents: the Dutch IBAN field, from spec and tests to the Pega publish.', { cite: 14 }] },
-      { title: ['13 days'], body: ['This project so far: Pega case, Angular package, CI, workflow and two custom fields.', { cite: 15 }] }
+      { title: ['Under 30 minutes'], body: ['With AI agents: build time for the Dutch IBAN field, from request to reviewed pull request and Pega publish.', { cite: 14 }] },
+      { title: ['13 days'], body: ['This project so far: Pega case, Angular package, CI, workflow, a text input override and a custom field.', { cite: 15 }] }
     ]
   },
   {

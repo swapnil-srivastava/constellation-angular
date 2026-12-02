@@ -55,6 +55,8 @@ describe('StoryPageComponent', () => {
   it('shows each proof point with its status', () => {
     const text = section('proof')!.textContent ?? '';
     for (const status of ['Live', 'Published', 'In use']) expect(text).toContain(status);
+    const iban = Array.from(section('proof')!.querySelectorAll('li, article')).find(c => c.textContent?.includes('Custom IBAN field'));
+    expect(iban?.textContent).toContain('Live');
   });
 
   it('shows the full range of evidence, including the slowdown', () => {

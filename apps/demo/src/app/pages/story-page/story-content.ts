@@ -4,7 +4,7 @@
  * Text is a list of parts so the template can render citations and placeholders without innerHTML:
  * - a string is plain text
  * - { cite: n } is a reference to SOURCES entry n
- * - { placeholder: '…' } is a number only the presenter can supply
+ * - { placeholder: '…' } marks a missing number; none may ship (the page and slide tests fail on any placeholder)
  * Every source was checked on 2026-12-01. Do not add a figure without a source.
  */
 
@@ -184,7 +184,7 @@ export const PROBLEM: readonly Point[] = [
     title: 'Who is affected',
     body: [
       'Front-end and Pega delivery teams, platform owners and architects, and the business customers waiting on onboarding journeys. ',
-      'At 1 to 3 weeks per custom field, one Angular developer ships only four to eight custom fields a quarter, and every new journey queues behind that work.'
+      'At 1.5 to 3 weeks per field, a senior or junior Angular developer new to custom fields ships only four to eight a quarter, and every new journey queues behind that work.'
     ]
   },
   {
@@ -304,7 +304,7 @@ export const PROOF: readonly ProofPoint[] = [
     title: 'Custom IBAN field, published to Pega',
     status: 'Live',
     body: [
-      'A Dutch IBAN field with grouping, mod-97 check and bank name, built by AI agents in under 30 minutes: spec, tests, accessibility check, code review and publish to Pega through the DX Component Builder.',
+      'A Dutch IBAN field with grouping, mod-97 check and bank name, built by AI agents in under 30 minutes from the first request: published to Pega through the DX Component Builder, then spec, tests, accessibility check and code review.',
       { cite: 14 },
       ' It ran live in the case the next morning. By hand the same field takes 1 to 3 weeks.',
       { cite: 16 }
@@ -378,11 +378,11 @@ export const BUSINESS_CASE: readonly Point[] = [
   },
   {
     title: 'With AI agents',
-    body: ['Under 30 minutes of build time for the Dutch IBAN field, from spec and tests to the Pega publish, plus a few minutes of human sign-in, review and merge.', { cite: 14 }]
+    body: ['Under 30 minutes of build time for the Dutch IBAN field, from the first request to a reviewed pull request, including the Pega publish. People then signed in, merged and set it on the view; it was live the next morning.', { cite: 14 }]
   },
   {
     title: 'This project so far',
-    body: ['Pega case, Angular package, CI, AI workflow and two custom fields delivered in 13 days, from 20 November to 2 December 2026.', { cite: 15 }]
+    body: ['Pega case, Angular package, CI, AI workflow, a bank-style text input and a custom IBAN field delivered in 13 days, from 20 November to 2 December 2026.', { cite: 15 }]
   },
   {
     title: 'Proposed next step',

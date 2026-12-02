@@ -1,5 +1,7 @@
 # Business case figures for /story and /slides
 
+Requirement IDs: CX-08 (hand-built baseline vs AI build).
+
 Date: 2 December 2026. Replaces the placeholders on `/story` and `/slides` (spec: `2026-12-01-business-story-page.md`, `2026-12-01-story-slides.md`).
 
 ## Hand-built baseline: one custom field
@@ -35,5 +37,5 @@ First commit 20 November 2026, today 2 December 2026: 13 days. Delivered: Pega c
 
 ## Derived figures
 
-- "Four to eight custom fields a quarter per developer": 13 weeks divided by 1.5 to 3 weeks per field.
+- "Four to eight custom fields a quarter": 13 weeks divided by 1.5 to 3 weeks per field (senior and junior developers new to custom fields; a tech lead at 1 week would do up to 13).
 - "4-week pilot": our proposal, long enough to build one real journey both ways and compare.
