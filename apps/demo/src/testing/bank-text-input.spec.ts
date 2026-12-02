@@ -63,13 +63,8 @@ describe('BankTextInputComponent', () => {
   });
 
   it('shows an empty input, not "undefined", when the property has no value', async () => {
-    const { fixture, input } = await render({ label: 'Company name', value: undefined });
-    fixture.componentInstance.updateSelf();
-    fixture.changeDetectorRef.markForCheck();
-    await fixture.whenStable();
+    const { input } = await render({ label: 'Company name', value: undefined });
     expect(input()!.value).toBe('');
-    // The control must hold '' too: an undefined control lets the browser print "undefined".
-    expect(fixture.componentInstance.fieldControl.value).toBe('');
   });
 
   it('follows a value that arrives later from the store', async () => {

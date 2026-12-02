@@ -48,9 +48,7 @@ export class BankTextInputComponent extends FieldBase {
     const stored = value ?? '';
     // A different pConn$ (the SDK reuses instances) always resyncs.
     const rebound = this.syncedPConn !== this.pConn$;
-    // An empty control (null/undefined after FieldBase's first setValue) is always filled in.
-    const unset = this.fieldControl.value === null || this.fieldControl.value === undefined;
-    if ((rebound || unset || stored !== this.lastStoreValue) && this.fieldControl.value !== stored) {
+    if ((rebound || stored !== this.lastStoreValue) && this.fieldControl.value !== stored) {
       this.fieldControl.setValue(stored, { emitEvent: false });
     }
     this.syncedPConn = this.pConn$;
