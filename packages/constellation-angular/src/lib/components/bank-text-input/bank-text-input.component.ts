@@ -34,12 +34,18 @@ export class BankTextInputComponent extends FieldBase {
     this.updateComponentCommonProperties(this.configProps$);
     const { value } = this.configProps$;
     this.value$ = value;
-    // FieldBase sets the control once in ngOnInit; keep it in step with later store
-    // updates so the filled state and validation see the value that is shown.
-    if (this.fieldControl.value !== (value ?? '')) {
-      this.fieldControl.setValue(value ?? '', { emitEvent: false });
+    // FieldBase sets the control once in ngOnInit; follow later changes of the stored
+    // value, but never overwrite what the user is typing when something else in the
+    // store changed (embedded data fields re-render on every store update).
+    const stored = value ?? '';
+    if (this.lastStoreValue !== undefined && stored !== this.lastStoreValue && this.fieldControl.value !== stored) {
+      this.fieldControl.setValue(stored, { emitEvent: false });
     }
+    this.lastStoreValue = stored;
   }
+
+  /** The last value seen in the store. */
+  private lastStoreValue: string | undefined;
 
   /** Errors show once the field was left (or the server flagged it), like the SDK's mat-error. */
   protected get showError(): boolean {

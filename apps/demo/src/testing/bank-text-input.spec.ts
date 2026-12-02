@@ -162,6 +162,19 @@ describe('BankTextInputComponent', () => {
     expect(actions.calls.triggerFieldChange).toEqual([['.TestProperty', 'a@b.com']]);
   });
 
+  it('keeps what the user typed when the store re-renders the field before blur', async () => {
+    // Embedded data fields re-render on any store change, e.g. clearErrorMessages on change.
+    const { fixture, pConn, input } = await render({ label: 'Tekenbevoegd', value: 'false' });
+    input()!.value = 'true';
+    input()!.dispatchEvent(new Event('input'));
+    input()!.dispatchEvent(new Event('change'));
+    fixture.componentInstance.updateSelf();
+    await fixture.whenStable();
+    expect(input()!.value).toBe('true');
+    input()!.dispatchEvent(new Event('blur'));
+    expect(pConn.getActionsApi().calls.updateFieldValue).toEqual([['.TestProperty', 'true']]);
+  });
+
   it('does not write back on blur when the value did not change', async () => {
     const { pConn, input } = await render({ label: 'Email', value: 'same' });
     input()!.dispatchEvent(new Event('blur'));
