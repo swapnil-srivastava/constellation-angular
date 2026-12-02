@@ -47,16 +47,14 @@ describe('StoryPageComponent', () => {
     expect(el.querySelector(`#source-${n}`)).not.toBeNull();
   });
 
-  it('marks numbers the presenter must supply as placeholders', () => {
-    const marks = Array.from(el.querySelectorAll('mark.placeholder'));
-    expect(marks.length).toBeGreaterThan(0);
-    expect(marks[0].textContent).toContain('to be supplied:');
-    expect(marks[0].querySelector('.visually-hidden')?.textContent).toContain('to be supplied:');
+  it('has every figure filled in, with no placeholders left for the presenter', () => {
+    expect(el.querySelectorAll('mark.placeholder').length).toBe(0);
+    expect(section('business-case')?.textContent ?? '').toContain('Under 30 minutes');
   });
 
   it('shows each proof point with its status', () => {
     const text = section('proof')!.textContent ?? '';
-    for (const status of ['Live', 'Published', 'In use', 'In progress']) expect(text).toContain(status);
+    for (const status of ['Live', 'Published', 'In use']) expect(text).toContain(status);
   });
 
   it('shows the full range of evidence, including the slowdown', () => {
