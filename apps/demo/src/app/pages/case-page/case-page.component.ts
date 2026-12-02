@@ -60,8 +60,6 @@ const COPY: Record<Status, { title: string; message: string }> = {
   styles: `
     :host {
       display: block;
-      max-width: 960px;
-      margin: 0 auto;
     }
     h1 {
       font: var(--mat-sys-headline-small);

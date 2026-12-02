@@ -110,4 +110,8 @@ describe('CasePageComponent', () => {
     expect(confirm).toHaveBeenCalledOnce();
     confirm.mockRestore();
   });
+
+  it('uses the full page width instead of a centred narrow column', () => {
+    expect(getComputedStyle(el).maxWidth).toBe('none');
+  });
 });
