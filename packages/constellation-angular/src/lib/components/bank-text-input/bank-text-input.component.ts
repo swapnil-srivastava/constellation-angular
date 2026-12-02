@@ -34,12 +34,22 @@ export class BankTextInputComponent extends FieldBase {
     this.updateComponentCommonProperties(this.configProps$);
     const { value } = this.configProps$;
     this.value$ = value;
-    // FieldBase sets the control once in ngOnInit; keep it in step with later store
-    // updates so the filled state and validation see the value that is shown.
-    if (this.fieldControl.value !== (value ?? '')) {
-      this.fieldControl.setValue(value ?? '', { emitEvent: false });
+    // FieldBase sets the control once in ngOnInit; follow later changes of the stored
+    // value, but never overwrite what the user is typing when something else in the
+    // store changed (embedded data fields re-render on every store update).
+    const stored = value ?? '';
+    // A different pConn$ (the SDK reuses instances) always resyncs.
+    const rebound = this.syncedPConn !== this.pConn$;
+    if ((rebound || stored !== this.lastStoreValue) && this.fieldControl.value !== stored) {
+      this.fieldControl.setValue(stored, { emitEvent: false });
     }
+    this.syncedPConn = this.pConn$;
+    this.lastStoreValue = stored;
   }
+
+  /** The last stored value this field synced to, and the pConn$ it came from. */
+  private lastStoreValue: string | undefined;
+  private syncedPConn: unknown;
 
   /** Errors show once the field was left (or the server flagged it), like the SDK's mat-error. */
   protected get showError(): boolean {
@@ -67,6 +77,9 @@ export class BankTextInputComponent extends FieldBase {
     const oldVal = this.value$ ?? '';
     const value = (event.target as HTMLInputElement).value;
     if (value.toString() !== oldVal.toString()) {
+      // Count the written value as last synced, so a store reply that reverts or
+      // normalizes it still reaches the input.
+      this.lastStoreValue = value;
       handleEvent(this.actionsApi, 'changeNblur', this.propName, value);
     }
   }

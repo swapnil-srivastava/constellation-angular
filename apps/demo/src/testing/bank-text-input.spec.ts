@@ -162,6 +162,40 @@ describe('BankTextInputComponent', () => {
     expect(actions.calls.triggerFieldChange).toEqual([['.TestProperty', 'a@b.com']]);
   });
 
+  it('keeps what the user typed when the store re-renders the field before blur', async () => {
+    // Embedded data fields re-render on any store change, e.g. clearErrorMessages on change.
+    const { fixture, pConn, input } = await render({ label: 'Company name', value: 'Polder' });
+    input()!.value = 'Polder BV';
+    input()!.dispatchEvent(new Event('input'));
+    input()!.dispatchEvent(new Event('change'));
+    fixture.componentInstance.updateSelf();
+    await fixture.whenStable();
+    expect(input()!.value).toBe('Polder BV');
+    input()!.dispatchEvent(new Event('blur'));
+    expect(pConn.getActionsApi().calls.updateFieldValue).toEqual([['.TestProperty', 'Polder BV']]);
+  });
+
+  it('replaces typed text when the stored value really changes', async () => {
+    const { fixture, pConn, input } = await render({ label: 'Company name', value: 'Polder' });
+    input()!.value = 'typed';
+    input()!.dispatchEvent(new Event('input'));
+    pConn.setConfig({ value: 'From server' });
+    fixture.componentInstance.updateSelf();
+    await fixture.whenStable();
+    expect(input()!.value).toBe('From server');
+  });
+
+  it('shows the stored value when the store reverts what was written', async () => {
+    const { fixture, pConn, input } = await render({ label: 'Company name', value: 'abc' });
+    input()!.value = 'ABC';
+    input()!.dispatchEvent(new Event('input'));
+    input()!.dispatchEvent(new Event('blur'));
+    pConn.setConfig({ value: 'abc' });
+    fixture.componentInstance.updateSelf();
+    await fixture.whenStable();
+    expect(input()!.value).toBe('abc');
+  });
+
   it('does not write back on blur when the value did not change', async () => {
     const { pConn, input } = await render({ label: 'Email', value: 'same' });
     input()!.dispatchEvent(new Event('blur'));
