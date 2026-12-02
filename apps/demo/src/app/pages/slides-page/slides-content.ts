@@ -45,12 +45,12 @@ export const SLIDES: readonly Slide[] = [
         body: ["Angular teams reach it through Pega's Angular SDK, which Pega says brings higher implementation and maintenance costs.", { cite: 1 }]
       },
       {
-        title: [{ placeholder: 'X developer-weeks' }, ' per journey'],
-        body: ['Account opening, KYC and client lifecycle each mean front-end rework, and hand-built fields drift from accessibility and security standards.']
+        title: ['1 to 3 weeks per custom field'],
+        body: ['By hand: about 1 week for a tech lead, 1.5 for a senior and 2 to 3 for a junior developer.', { cite: 16 }]
       },
       {
         title: ['Delivery waits on a few people'],
-        body: [{ placeholder: 'N Angular developers' }, ' carry a new journey or custom field every ', { placeholder: 'sprint or month' }, '.']
+        body: ['At that pace a senior or junior developer ships four to eight fields a quarter, and every new journey queues behind them.']
       }
     ]
   },
@@ -110,7 +110,7 @@ export const SLIDES: readonly Slide[] = [
       { title: ['Business Account Opening'], body: ['Built in Pega, rendered live in this Angular app.'], tag: 'Live' },
       { title: ['Reusable Angular package'], body: [`Version ${PACKAGE_VERSION} on npm, tested on every change, released automatically.`], tag: 'Published' },
       { title: ['Six-step AI workflow'], body: ['Spec, tests, accessibility, verify, review, release. These slides were built with it.'], tag: 'In use' },
-      { title: ['Custom field publishing'], body: ['An AI-built KvK field, timed against a hand-built baseline of ', { placeholder: 'baseline hours' }, '.'], tag: 'In progress' }
+      { title: ['Custom IBAN field'], body: ['Built by AI in under 30 minutes, published to Pega, live in the case. By hand: 1 to 3 weeks.', { cite: 14 }, { cite: 16 }], tag: 'Live' }
     ],
     link: { label: 'Show the live case', href: '/' }
   },
@@ -148,11 +148,11 @@ export const SLIDES: readonly Slide[] = [
   {
     layout: 'figures',
     kicker: 'The business case',
-    title: 'From weeks of hand-built front end to days per journey',
+    title: 'From weeks per custom field by hand to minutes with AI',
     items: [
-      { title: [{ placeholder: 'X developer-weeks' }], body: ['Today: one Constellation journey brought into Angular by hand.'] },
-      { title: [{ placeholder: 'Y days' }], body: ['With AI agents: the same journey, measured on the KvK field baseline.'] },
-      { title: [{ placeholder: 'X days' }], body: ['This project so far: case, Angular package, CI and workflow.'] }
+      { title: ['1 to 3 weeks'], body: ['Today: one custom field built by hand, from tech lead to junior developer.', { cite: 16 }] },
+      { title: ['Under 30 minutes'], body: ['With AI agents: build time for the Dutch IBAN field, from request to reviewed pull request and Pega publish.', { cite: 14 }] },
+      { title: ['13 days'], body: ['This project so far: Pega case, Angular package, CI, workflow, a text input override and a custom field.', { cite: 15 }] }
     ]
   },
   {
@@ -161,7 +161,7 @@ export const SLIDES: readonly Slide[] = [
     title: 'A pilot on one real journey, measured against today',
     items: [
       { title: ['Pick one journey'], body: ['For example KYC onboarding.'] },
-      { title: ['Measure it'], body: ['Against the same hand-built baseline, over ', { placeholder: 'N weeks' }, '.'] },
+      { title: ['Measure it'], body: ['Against the same hand-built baseline, over 4 weeks.'] },
       { title: ['Decide on the numbers'], body: ['Scale it up if the baseline is beaten, stop if it is not.'] }
     ]
   },

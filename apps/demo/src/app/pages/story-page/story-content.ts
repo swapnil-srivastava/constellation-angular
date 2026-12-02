@@ -4,7 +4,7 @@
  * Text is a list of parts so the template can render citations and placeholders without innerHTML:
  * - a string is plain text
  * - { cite: n } is a reference to SOURCES entry n
- * - { placeholder: '…' } is a number only the presenter can supply
+ * - { placeholder: '…' } marks a missing number; none may ship (the page and slide tests fail on any placeholder)
  * Every source was checked on 2026-12-01. Do not add a figure without a source.
  */
 
@@ -126,11 +126,32 @@ export const SOURCES: readonly Source[] = [
     publisher: 'EIOPA',
     date: 'accessed 1 Dec 2026',
     url: 'https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en'
+  },
+  {
+    id: 14,
+    title: 'Pull request #13: Dutch IBAN custom component, from spec to Pega publish',
+    publisher: 'constellation-angular on GitHub',
+    date: '1 Dec 2026',
+    url: 'https://github.com/swapnil-srivastava/constellation-angular/pull/13'
+  },
+  {
+    id: 15,
+    title: 'Commit history of this project, 20 November to 2 December 2026',
+    publisher: 'constellation-angular on GitHub',
+    date: '2 Dec 2026',
+    url: 'https://github.com/swapnil-srivastava/constellation-angular/commits/main'
+  },
+  {
+    id: 16,
+    title: 'Business case figures: hand-built estimate and measured AI build time',
+    publisher: 'constellation-angular on GitHub',
+    date: '2 Dec 2026',
+    url: 'https://github.com/swapnil-srivastava/constellation-angular/blob/main/docs/specs/2026-12-02-business-case-figures.md'
   }
 ];
 
 /** Published version of the Angular package, shared by the story page and the slides. */
-export const PACKAGE_VERSION = '0.1.0';
+export const PACKAGE_VERSION = '0.3.2';
 
 export const HERO = {
   eyebrow: 'Pega Constellation, delivered in Angular, built with AI',
@@ -154,19 +175,16 @@ export const PROBLEM: readonly Point[] = [
   {
     title: 'The impact',
     body: [
-      'Every Constellation journey (account opening, KYC, client lifecycle) means front-end rework, today about ',
-      { placeholder: 'X developer-weeks' },
-      ' per journey. Hand-built fields also drift from accessibility and security standards, which a regulated bank then has to fix later.'
+      'Every Constellation journey (account opening, KYC, client lifecycle) means front-end rework. One custom field alone takes 1 to 3 weeks by hand: about 1 week for a tech lead, 1.5 weeks for a senior and 2 to 3 weeks for a junior developer.',
+      { cite: 16 },
+      ' Hand-built fields also drift from accessibility and security standards, which a regulated bank then has to fix later.'
     ]
   },
   {
     title: 'Who is affected',
     body: [
-      'Front-end and Pega delivery teams, platform owners and architects, and the business customers waiting on onboarding journeys: ',
-      { placeholder: 'N Angular developers' },
-      ', with a new journey or custom field every ',
-      { placeholder: 'sprint or month' },
-      '.'
+      'Front-end and Pega delivery teams, platform owners and architects, and the business customers waiting on onboarding journeys. ',
+      'At 1.5 to 3 weeks per field, a senior or junior Angular developer new to custom fields ships only four to eight a quarter, and every new journey queues behind that work.'
     ]
   },
   {
@@ -283,9 +301,15 @@ export const PROOF: readonly ProofPoint[] = [
     body: ['Spec, test-driven build, accessibility check, verify, code review and release. A push is blocked until lint, tests and build pass. This page was built with it.']
   },
   {
-    title: 'Custom component publishing',
-    status: 'In progress',
-    body: ["Publishing an AI-built KvK number field to Pega through the DX Component Builder, timed against a hand-built baseline of ", { placeholder: 'baseline hours' }, '.']
+    title: 'Custom IBAN field, published to Pega',
+    status: 'Live',
+    body: [
+      'A Dutch IBAN field with grouping, mod-97 check and bank name, built by AI agents in under 30 minutes from the first request: published to Pega through the DX Component Builder, then spec, tests, accessibility check and code review.',
+      { cite: 14 },
+      ' It ran live in the case the next morning. By hand the same field takes 1 to 3 weeks.',
+      { cite: 16 }
+    ],
+    link: { label: 'See how it was built', href: 'https://github.com/swapnil-srivastava/constellation-angular/pull/13' }
   }
 ];
 
@@ -348,10 +372,22 @@ export const REGULATION: readonly Point[] = [
 ];
 
 export const BUSINESS_CASE: readonly Point[] = [
-  { title: 'Today', body: [{ placeholder: 'X developer-weeks' }, ' to bring one Constellation journey into the Angular front end by hand.'] },
-  { title: 'With AI agents', body: [{ placeholder: 'Y days' }, ' for the same journey, measured on the KvK field baseline.'] },
-  { title: 'This project so far', body: ['Case, Angular package, CI and workflow delivered in ', { placeholder: 'X days' }, '.'] },
-  { title: 'Proposed next step', body: ['A pilot on one real journey, for example KYC onboarding, measured against the same baseline over ', { placeholder: 'N weeks' }, '.'] }
+  {
+    title: 'Today',
+    body: ['1 to 3 weeks of developer time for one custom field built by hand: about 1 week for a tech lead, 1.5 weeks for a senior, 2 to 3 weeks for a junior developer.', { cite: 16 }]
+  },
+  {
+    title: 'With AI agents',
+    body: ['Under 30 minutes of build time for the Dutch IBAN field, from the first request to a reviewed pull request, including the Pega publish. People then signed in, merged and set it on the view; it was live the next morning.', { cite: 14 }]
+  },
+  {
+    title: 'This project so far',
+    body: ['Pega case, Angular package, CI, AI workflow, a bank-style text input and a custom IBAN field delivered in 13 days, from 20 November to 2 December 2026.', { cite: 15 }]
+  },
+  {
+    title: 'Proposed next step',
+    body: ['A pilot on one real journey, for example KYC onboarding, measured against the same hand-built baseline over 4 weeks.']
+  }
 ];
 
 /** Every citation number used in the content, for tests. */

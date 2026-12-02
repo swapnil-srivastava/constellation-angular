@@ -79,10 +79,8 @@ describe('SlidesPageComponent', () => {
     expect(title()).toBe(SLIDES[0].title);
   });
 
-  it('shows citations as plain numbers and keeps placeholders marked', async () => {
-    const withPlaceholder = SLIDES.findIndex(s => JSON.stringify(s).includes('placeholder'));
-    await open(`/slides/${withPlaceholder + 1}`);
-    expect(el.querySelector('mark.placeholder')).not.toBeNull();
+  it('shows citations as plain numbers and has no placeholders left', async () => {
+    expect(SLIDES.some(s => JSON.stringify(s).includes('placeholder'))).toBe(false);
     const withCite = SLIDES.findIndex(s => JSON.stringify(s).includes('"cite"'));
     await open(`/slides/${withCite + 1}`);
     expect(el.querySelector('sup')).not.toBeNull();
