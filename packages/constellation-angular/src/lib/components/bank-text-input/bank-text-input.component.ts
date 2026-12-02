@@ -38,14 +38,18 @@ export class BankTextInputComponent extends FieldBase {
     // value, but never overwrite what the user is typing when something else in the
     // store changed (embedded data fields re-render on every store update).
     const stored = value ?? '';
-    if (this.lastStoreValue !== undefined && stored !== this.lastStoreValue && this.fieldControl.value !== stored) {
+    // A different pConn$ (the SDK reuses instances) always resyncs.
+    const rebound = this.syncedPConn !== this.pConn$;
+    if ((rebound || stored !== this.lastStoreValue) && this.fieldControl.value !== stored) {
       this.fieldControl.setValue(stored, { emitEvent: false });
     }
+    this.syncedPConn = this.pConn$;
     this.lastStoreValue = stored;
   }
 
-  /** The last value seen in the store. */
+  /** The last stored value this field synced to, and the pConn$ it came from. */
   private lastStoreValue: string | undefined;
+  private syncedPConn: unknown;
 
   /** Errors show once the field was left (or the server flagged it), like the SDK's mat-error. */
   protected get showError(): boolean {
@@ -73,6 +77,9 @@ export class BankTextInputComponent extends FieldBase {
     const oldVal = this.value$ ?? '';
     const value = (event.target as HTMLInputElement).value;
     if (value.toString() !== oldVal.toString()) {
+      // Count the written value as last synced, so a store reply that reverts or
+      // normalizes it still reaches the input.
+      this.lastStoreValue = value;
       handleEvent(this.actionsApi, 'changeNblur', this.propName, value);
     }
   }
