@@ -3,7 +3,8 @@
 // Colour values are taken from the light theme of ASN Bank's public
 // website stylesheet and written here as our own Material system tokens.
 // Colours only: no ASN logo, font or shapes. Every page reads --mat-sys-* tokens, so
-// setting them on <body class="asn"> recolours the shell, the live case, /story and /slides.
+// setting them on <body class="asn"> recolours the shell, /story and /slides. Inside the live case only
+// the text input, the IBAN field and the action buttons keep the ASN look; see the rules at the end.
 //
 // WCAG AA (checked in docs/specs/2026-12-01-asn-colour-palette.md):
 // text pairs are at least 4.5:1, outlines and focus rings at least 3:1.
@@ -117,8 +118,8 @@ $warning-text: #8a5300; // dark amber; ASN's #f5a623 fails text contrast
 // redesigned. The case action buttons keep the ASN colours (Swapnil, 2026-12-02).
 // .cdk-overlay-container covers pop-ups such as date picker calendars and dropdown panels, which
 // Angular renders at the end of <body>, outside the case element.
-.asn:not(.dark) .cx-embed-case,
-.asn:not(.dark) .cdk-overlay-container {
+.asn.light .cx-embed-case,
+.asn.light .cdk-overlay-container {
   @include mat.theme(
     (
       color: mat.$violet-palette,
@@ -127,6 +128,23 @@ $warning-text: #8a5300; // dark amber; ASN's #f5a623 fails text contrast
     )
   );
   @include cx-themes.generate-theme-vars();
+}
+// Same for sdk-config theme "mediaco", so the case falls back to whichever default theme is configured.
+.asn.mediaco .cx-embed-case,
+.asn.mediaco .cdk-overlay-container {
+  @include mat.theme(
+    (
+      color: mat.$magenta-palette,
+      typography: Roboto,
+      density: 0
+    )
+  );
+  @include cx-themes.generate-theme-vars();
+}
+// The redesigned fields keep ASN's accessible warning colour (the SDK default #ff9800 is 2.2:1 on white).
+.asn:not(.dark) .cx-embed-case cx-bank-text-input,
+.asn:not(.dark) .cx-embed-case cx-iban-field {
+  --app-alert-warning-border-color: #{$warning-text};
 }
 .asn:not(.dark) .cx-embed-case .button-bar {
   @include asn-tokens;
