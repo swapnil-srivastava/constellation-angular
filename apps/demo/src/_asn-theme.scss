@@ -9,6 +9,9 @@
 // text pairs are at least 4.5:1, outlines and focus rings at least 3:1.
 // The coral accent (#ed5d4c) is 3.3:1 on white, so it is never used for text.
 
+@use '@angular/material' as mat;
+@use '@swapnil-srivastava/constellation-angular/styles/themes' as cx-themes;
+
 $green: #1f7d65; // buttons, headings, header bar
 $green-dark: #175c4a; // hover and pressed
 $green-light: #44b495; // primary on dark surfaces
@@ -33,8 +36,7 @@ $error: #d21f1e;
 $error-bg: #ffeded;
 $warning-text: #8a5300; // dark amber; ASN's #f5a623 fails text contrast
 
-// Applies unless sdk-config.json sets theme "dark", so the configured dark theme still shows through.
-.asn:not(.dark) {
+@mixin asn-tokens {
   // Primary: ASN green
   --mat-sys-primary: #{$green};
   --mat-sys-on-primary: #fff;
@@ -103,3 +105,30 @@ $warning-text: #8a5300; // dark amber; ASN's #f5a623 fails text contrast
   // Tints the SDK's black SVG icons green. It renders as #277a65, close to ASN green #1f7d65.
   --app-primary-color-filter: invert(52%) sepia(2%) saturate(5285%) hue-rotate(114deg) brightness(85%) contrast(173%);
 }
+
+// Applies unless sdk-config.json sets theme "dark", so the configured dark theme still shows through.
+.asn:not(.dark) {
+  @include asn-tokens;
+}
+
+// Inside the live case only the text input keeps the ASN look; it styles itself with the package's
+// --cx-field-* tokens, not these. Every other case component (checkbox, date picker, dropdown,
+// radio, ...) falls back to the package's default theme, so the audience sees which component was
+// redesigned. The case action buttons keep the ASN colours (Swapnil, 2026-12-02).
+// .cdk-overlay-container covers pop-ups such as date picker calendars and dropdown panels, which
+// Angular renders at the end of <body>, outside the case element.
+.asn:not(.dark) .cx-embed-case,
+.asn:not(.dark) .cdk-overlay-container {
+  @include mat.theme(
+    (
+      color: mat.$violet-palette,
+      typography: Roboto,
+      density: 0
+    )
+  );
+  @include cx-themes.generate-theme-vars();
+}
+.asn:not(.dark) .cx-embed-case .button-bar {
+  @include asn-tokens;
+}
+

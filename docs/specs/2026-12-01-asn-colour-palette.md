@@ -76,3 +76,14 @@ ASN's amber #f5a623 (2:1 on white) is not used for text. Focus rings, labels, ke
 - [ ] The Pega case form (flow container, buttons, inputs) uses the same palette.
 - [ ] No text pair below 4.5:1; outlines and focus rings at least 3:1.
 - [ ] `pnpm verify` passes.
+
+## Revision, 2 December 2026
+Swapnil: inside the live case only the redesigned text input should show the ASN look; every other case
+component (checkbox, date picker, dropdown, ...) should look out of the box, so the audience can tell which
+component was redesigned. The case action buttons keep the ASN colours for now.
+
+- `.asn .cx-embed-case` and `.asn .cdk-overlay-container` (pop-ups) re-apply the package's default
+  `light` theme (Material violet) and the SDK's `generate-theme-vars`.
+- `.asn .cx-embed-case .button-bar` re-applies the ASN tokens.
+- The app shell (header, case page heading, /story, /slides) keeps the ASN palette.
+- The text input and the IBAN field style themselves with the package's `--cx-field-*` tokens, so they keep the bank style.
