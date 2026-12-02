@@ -25,3 +25,26 @@
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 8px;
 }
+
+// Case action buttons: keep each label on one line, and let the button groups wrap on narrow
+// screens instead of overflowing. The SDK's ActionButtons styles are component-scoped, so these
+// selectors carry an extra class to win over them.
+.cx-embed-case.pega-part-of-page .button-bar {
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 16px 0 0;
+}
+.cx-embed-case.pega-part-of-page .button-bar .left-group,
+.cx-embed-case.pega-part-of-page .button-bar .right-group {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cx-embed-case.pega-part-of-page .button-bar button {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .cx-embed-case.pega-part-of-page .psdk-flow-container-top {
+    padding: 16px;
+  }
+}
