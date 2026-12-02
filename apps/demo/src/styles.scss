@@ -11,3 +11,17 @@
   background: var(--mat-sys-primary);
   color: var(--mat-sys-on-primary);
 }
+
+// Live case: fill the page width. The package's default stylesheet (copied from Pega's angular-sdk
+// sample app) centres the case form at 50% width on a gray panel; the host app overrides that here,
+// so the npm package stays unchanged. The extra .cx-embed-case class makes this rule win regardless of order.
+.cx-embed-case.pega-part-of-page .psdk-flow-container-top {
+  width: auto;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 24px;
+  background-color: var(--mat-sys-surface);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+}
