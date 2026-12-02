@@ -24,7 +24,7 @@
           type="text"
           [id]="inputId"
           [placeholder]="placeholder"
-          [value]="value$"
+          [value]="value$ ?? ''"
           [required]="bRequired$"
           [attr.aria-invalid]="showError ? 'true' : null"
           [attr.aria-describedby]="describedBy"

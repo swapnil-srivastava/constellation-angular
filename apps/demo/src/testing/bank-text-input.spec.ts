@@ -57,6 +57,16 @@ describe('BankTextInputComponent', () => {
     expect(el.querySelector('.bank-field')?.classList).toContain('bank-field--filled');
   });
 
+  it('starts with an empty control when the property has no value', async () => {
+    const { fixture } = await render({ label: 'Company name', value: undefined });
+    expect(fixture.componentInstance.fieldControl.value).toBe('');
+  });
+
+  it('shows an empty input, not "undefined", when the property has no value', async () => {
+    const { input } = await render({ label: 'Company name', value: undefined });
+    expect(input()!.value).toBe('');
+  });
+
   it('follows a value that arrives later from the store', async () => {
     const { fixture, el, pConn, input } = await render({ label: 'Company name', value: '' });
     expect(el.querySelector('.bank-field')?.classList).not.toContain('bank-field--filled');

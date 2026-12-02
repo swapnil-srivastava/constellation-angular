@@ -29,6 +29,14 @@ export class BankTextInputComponent extends FieldBase {
   protected readonly helperId = `${this.inputId}-helper`;
   protected readonly errorId = `${this.inputId}-error`;
 
+  override ngOnInit(): void {
+    super.ngOnInit();
+    // FieldBase puts value$ in the control, which is undefined for an empty property.
+    if (this.fieldControl.value === null || this.fieldControl.value === undefined) {
+      this.fieldControl.setValue(this.lastStoreValue ?? '', { emitEvent: false });
+    }
+  }
+
   override updateSelf(): void {
     this.configProps$ = this.pConn$.resolveConfigProps(this.pConn$.getConfigProps());
     this.updateComponentCommonProperties(this.configProps$);
