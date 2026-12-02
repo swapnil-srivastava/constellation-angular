@@ -29,6 +29,14 @@ export class BankTextInputComponent extends FieldBase {
   protected readonly helperId = `${this.inputId}-helper`;
   protected readonly errorId = `${this.inputId}-error`;
 
+  override ngOnInit(): void {
+    super.ngOnInit();
+    // FieldBase puts value$ in the control, which is undefined for an empty property.
+    if (this.fieldControl.value === null || this.fieldControl.value === undefined) {
+      this.fieldControl.setValue(this.lastStoreValue ?? '', { emitEvent: false });
+    }
+  }
+
   override updateSelf(): void {
     this.configProps$ = this.pConn$.resolveConfigProps(this.pConn$.getConfigProps());
     this.updateComponentCommonProperties(this.configProps$);
@@ -40,7 +48,9 @@ export class BankTextInputComponent extends FieldBase {
     const stored = value ?? '';
     // A different pConn$ (the SDK reuses instances) always resyncs.
     const rebound = this.syncedPConn !== this.pConn$;
-    if ((rebound || stored !== this.lastStoreValue) && this.fieldControl.value !== stored) {
+    // An empty control (null/undefined after FieldBase's first setValue) is always filled in.
+    const unset = this.fieldControl.value === null || this.fieldControl.value === undefined;
+    if ((rebound || unset || stored !== this.lastStoreValue) && this.fieldControl.value !== stored) {
       this.fieldControl.setValue(stored, { emitEvent: false });
     }
     this.syncedPConn = this.pConn$;
