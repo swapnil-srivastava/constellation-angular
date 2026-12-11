@@ -9,10 +9,12 @@ import { getPCore, PConnectLike } from './pcore';
 let nextId = 0;
 
 /**
- * Starts a Constellation case and renders it in place.
+ * Starts a Constellation case and renders it in place, or reopens an existing
+ * assignment when `assignmentId` is set (for example after a redirect to another app).
  *
  * ```html
  * <cx-embed-case caseType="ORG-App-Work-MyCase" (completed)="done()" />
+ * <cx-embed-case [assignmentId]="returnedAssignmentId" />
  * ```
  */
 @Component({
@@ -36,10 +38,12 @@ export class EmbedCaseComponent implements OnInit, OnDestroy {
   readonly caseType = input<string>('');
   /** Fields to set on the new case (Pega's startingFields). */
   readonly startingFields = input<Record<string, unknown>>({});
+  /** Open this existing assignment instead of creating a case (Mashup API openAssignment). */
+  readonly assignmentId = input<string>('');
   /** Page the mashup renders into. */
   readonly pageName = input<string>('pyEmbedAssignment');
 
-  /** The case has been created and the first assignment is rendering. */
+  /** The case has been created (or the assignment opened) and the assignment is rendering. */
   readonly started = output<void>();
   /** The user cancelled the assignment. */
   readonly cancelled = output<void>();
@@ -60,7 +64,12 @@ export class EmbedCaseComponent implements OnInit, OnDestroy {
       const rootPConn = await this.bootstrap.start();
       this.subscribeToCaseEvents();
       this.pConn.set(rootPConn);
-      await this.createCase();
+      const assignmentId = this.assignmentId();
+      if (assignmentId) {
+        await this.openAssignment(assignmentId);
+      } else {
+        await this.createCase();
+      }
       this.started.emit();
     } catch (err) {
       console.error('[constellation-angular]', err);
@@ -97,6 +106,11 @@ export class EmbedCaseComponent implements OnInit, OnDestroy {
       pageName: this.pageName(),
       startingFields: this.startingFields()
     });
+  }
+
+  private async openAssignment(assignmentId: string): Promise<void> {
+    const pcore = getPCore();
+    await pcore.getMashupApi().openAssignment(assignmentId, pcore.getConstants().APP.APP, { pageName: this.pageName() });
   }
 
   private configuredCaseType(): string | undefined {

@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+
+.cx-ockto {
+  display: grid;
+  gap: 8px;
+  font: inherit;
+}
+
+.cx-ockto__label {
+  font-weight: 600;
+}
+
+.cx-ockto__status:empty {
+  display: none;
+}
+
+.cx-ockto__status,
+.cx-ockto__error {
+  margin: 0;
+}
+
+.cx-ockto__link {
+  justify-self: start;
+  color: inherit;
+  font-weight: 600;
+}
+
+.cx-ockto__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.cx-ockto__error {
+  color: var(--cx-field-error, #b00020);
+}
+
+.cx-ockto__helper {
+  font-size: 0.875em;
+  opacity: 0.8;
+}

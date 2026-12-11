@@ -9,4 +9,5 @@ export * from './lib/component-map';
 export * from './lib/components/bank-text-input/bank-text-input.component';
 export * from './lib/components/iban-field/iban-field.component';
 export * from './lib/components/iban-field/iban';
+export * from './lib/components/ockto-redirect/ockto-redirect.component';
 export { initializeAuthentication } from './lib/auth';

@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  background: #fff;
+  min-height: 100vh;
+}
+
+.journey {
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+p {
+  margin: 0;
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: grid;
+  gap: 6px;
+}
