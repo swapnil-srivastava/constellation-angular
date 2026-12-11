@@ -14,4 +14,4 @@ A stand-in for the Ockto Angular app, for the Ockto redirect demo
 pnpm --filter ockto-mock start   # http://localhost:3600
 ```
 
-Deployed as its own Vercel project with Root Directory `apps/ockto-mock` (see `vercel.json`).
+Deployed as its own Vercel project, `constellation-ockto-mock` (Root Directory `apps/ockto-mock`, see `vercel.json`): https://constellation-ockto-mock.vercel.app

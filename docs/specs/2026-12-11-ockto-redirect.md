@@ -16,7 +16,7 @@ saves the Ockto reference and submits that step, so Pega moves on to screen 3.
 | --- | --- | --- | --- |
 | label | string | yes | Shown above the status text |
 | value | string | | The Ockto reference, empty until the customer returns |
-| ocktoAppUrl | string | yes | Start page of the Ockto app, e.g. `https://ockto-mock.vercel.app/` |
+| ocktoAppUrl | string | yes | Start page of the Ockto app, e.g. `https://constellation-ockto-mock.vercel.app/` |
 | helperText | string | | |
 
 ## Behaviour
