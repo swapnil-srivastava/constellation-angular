@@ -22,7 +22,14 @@ const INITIAL_CASE_TYPE = INITIAL_PARAMS.get('caseType') ?? '';
  * Set when the browser comes back from another app (for example Ockto) to continue an open
  * assignment: the case page then opens that assignment instead of creating a case.
  */
-const INITIAL_ASSIGNMENT_ID = INITIAL_PARAMS.get('assignmentId') ?? '';
+let pendingAssignmentId = INITIAL_PARAMS.get('assignmentId') ?? '';
+
+/** Hands out the assignment from the URL once, so coming back to this page later starts fresh. */
+function takePendingAssignmentId(): string {
+  const id = pendingAssignmentId;
+  pendingAssignmentId = '';
+  return id;
+}
 
 type Status = 'idle' | 'running' | 'cancelled' | 'completed' | 'failed';
 
@@ -98,8 +105,8 @@ export class CasePageComponent {
    */
   readonly caseType = INITIAL_CASE_TYPE;
   /** Assignment to reopen on load (?assignmentId=…), used once: "Start again" creates a new case. */
-  assignmentId = INITIAL_ASSIGNMENT_ID;
-  readonly status = signal<Status>(INITIAL_ASSIGNMENT_ID ? 'running' : 'idle');
+  assignmentId = takePendingAssignmentId();
+  readonly status = signal<Status>(this.assignmentId ? 'running' : 'idle');
   protected readonly copy = computed(() => COPY[this.status()]);
 
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
@@ -124,7 +131,8 @@ export class CasePageComponent {
   }
 
   start(): void {
-    this.assignmentId = '';
+    // "Try again" after a failed reopen reopens the same assignment; anything else creates a new case.
+    if (this.status() !== 'failed') this.assignmentId = '';
     this.status.set('running');
   }
 }

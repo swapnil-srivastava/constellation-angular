@@ -10,20 +10,29 @@
         <div class="cx-ockto__label">{{ label$ }}</div>
       }
       <p class="cx-ockto__status" role="status">
-        @switch (phase) {
+        @switch (phase()) {
           @case ('redirecting') {
             Taking you to Ockto to share your data…
           }
           @case ('returning') {
             Ockto is done. Continuing…
           }
+          @case ('stopped') {
+            Ockto was not finished. Continue to Ockto to share your data.
+          }
         }
       </p>
-      @if (phase === 'redirecting') {
-        <a class="cx-ockto__link" [href]="redirectUrl">Continue to Ockto</a>
+      @if ((phase() === 'redirecting' || phase() === 'stopped') && redirectUrl()) {
+        <a class="cx-ockto__link" [href]="redirectUrl()">Continue to Ockto</a>
       }
-      @if (phase === 'error') {
-        <p class="cx-ockto__error" role="alert">{{ errorText }}</p>
+      @if (phase() === 'no-url') {
+        <p class="cx-ockto__error" role="alert">
+          The Ockto app URL is not set for this field, so you cannot continue to Ockto.
+        </p>
+      }
+      @if (phase() === 'submit-failed') {
+        <p class="cx-ockto__error" role="alert">We could not continue after Ockto.</p>
+        <button class="cx-ockto__retry" type="button" (click)="retry()">Try again</button>
       }
       @if (helperText) {
         <div class="cx-ockto__helper" [appFieldWarning]="bFieldMessageVisible$">{{ helperText }}</div>
