@@ -1,0 +1,24 @@
+<div class="journey">
+  <p class="note">Test journey. No real data is collected.</p>
+  @switch (step()) {
+    @case ('login') {
+      <h1>Log in with DigiD</h1>
+      <p>Ockto asks for your consent before it collects your data.</p>
+      <button type="button" (click)="login()">Log in with DigiD (test)</button>
+    }
+    @case ('choose') {
+      <h1>Choose what to share</h1>
+      <fieldset>
+        <legend>Sources</legend>
+        @for (source of sources; track source.id) {
+          <label><input type="checkbox" checked [name]="source.id" /> {{ source.label }}</label>
+        }
+      </fieldset>
+      <button type="button" (click)="share()">Share with the bank</button>
+    }
+    @case ('done') {
+      <h1>Done</h1>
+      <p role="status">Your data has been shared. Reference {{ ref() }}.</p>
+    }
+  }
+</div>

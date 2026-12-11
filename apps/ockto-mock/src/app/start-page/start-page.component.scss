@@ -1,0 +1,56 @@
+.start {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  display: grid;
+  gap: 20px;
+}
+
+.brand {
+  margin: 0;
+  font-weight: 700;
+  color: var(--accent);
+
+  span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+}
+
+h1 {
+  margin: 4px 0 0;
+  font-size: 1.75rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.muted {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.journey {
+  width: 100%;
+  height: 460px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.finish {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+
+  p {
+    margin: 0;
+  }
+}
+
+.error {
+  color: var(--bad);
+  margin: 0;
+}

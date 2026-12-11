@@ -1,5 +1,6 @@
 import { BankTextInputComponent } from './components/bank-text-input/bank-text-input.component';
 import { IbanFieldComponent } from './components/iban-field/iban-field.component';
+import { OcktoRedirectComponent } from './components/ockto-redirect/ockto-redirect.component';
 import { LocalComponentMap } from './types';
 
 /**
@@ -9,7 +10,8 @@ import { LocalComponentMap } from './types';
  */
 export const packageComponentMap: LocalComponentMap = {
   TextInput: BankTextInputComponent,
-  DIXL_MediaCo_IBAN: IbanFieldComponent
+  DIXL_MediaCo_IBAN: IbanFieldComponent,
+  DIXL_MediaCo_OcktoRedirect: OcktoRedirectComponent
 };
 
 /**

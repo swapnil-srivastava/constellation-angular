@@ -1,0 +1,29 @@
+<main class="start">
+  <header>
+    <p class="brand">Ockto <span>(test version)</span></p>
+    <h1>Share your financial data</h1>
+    @if (caseId) {
+      <p class="muted">For application {{ caseId }}</p>
+    }
+  </header>
+
+  @if (!canReturn) {
+    <p class="error" role="alert">
+      This page was opened without a valid way back to the bank. Start again from the bank's application.
+    </p>
+  } @else {
+    <iframe class="journey" [src]="embedUrl" title="Ockto journey"></iframe>
+
+    <section class="finish" aria-labelledby="finish-heading">
+      <h2 id="finish-heading">Back to the bank</h2>
+      <p role="status">
+        @if (ocktoRef(); as ref) {
+          Your data has been shared. Reference {{ ref }}.
+        } @else {
+          Finish the steps above to continue.
+        }
+      </p>
+      <button type="button" [disabled]="!ocktoRef()" (click)="returnToBank()">Return to the bank</button>
+    </section>
+  }
+</main>

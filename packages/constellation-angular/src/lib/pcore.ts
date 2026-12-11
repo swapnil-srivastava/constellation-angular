@@ -13,6 +13,7 @@ export interface PCoreLike {
   registerComponentCreator(cb: (c11nEnv: unknown) => unknown): void;
   getMashupApi(): {
     createCase(caseType: string, context: string, options: { pageName?: string; startingFields?: Record<string, unknown> }): Promise<unknown>;
+    openAssignment(assignmentId: string, context: string, options: { pageName?: string }): Promise<unknown>;
   };
   getConstants(): {
     APP: { APP: string };

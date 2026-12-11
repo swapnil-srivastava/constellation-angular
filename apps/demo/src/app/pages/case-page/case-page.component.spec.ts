@@ -7,6 +7,7 @@ import { CasePageComponent } from './case-page.component';
 @Component({ selector: 'cx-embed-case', template: '' })
 class StubEmbedCaseComponent {
   readonly caseType = input<string>('');
+  readonly assignmentId = input<string>('');
   readonly cancelled = output<void>();
   readonly completed = output<void>();
   readonly failed = output<unknown>();
@@ -57,6 +58,7 @@ describe('CasePageComponent', () => {
     button('Start case')!.click();
     await fixture.whenStable();
     expect(stub()).not.toBeNull();
+    expect(stub().componentInstance.assignmentId()).toBe('');
     expect(stub().componentInstance.caseType()).toBe(fixture.componentInstance.caseType);
   });
 

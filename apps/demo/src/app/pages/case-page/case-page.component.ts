@@ -16,7 +16,20 @@ import { EmbedCaseComponent } from '@swapnil-srivastava/constellation-angular';
 /**
  * Read once when the app loads, so the override survives in-app navigation (the nav links drop the query string).
  */
-const INITIAL_CASE_TYPE = new URLSearchParams(window.location.search).get('caseType') ?? '';
+const INITIAL_PARAMS = new URLSearchParams(window.location.search);
+const INITIAL_CASE_TYPE = INITIAL_PARAMS.get('caseType') ?? '';
+/**
+ * Set when the browser comes back from another app (for example Ockto) to continue an open
+ * assignment: the case page then opens that assignment instead of creating a case.
+ */
+let pendingAssignmentId = INITIAL_PARAMS.get('assignmentId') ?? '';
+
+/** Hands out the assignment from the URL once, so coming back to this page later starts fresh. */
+function takePendingAssignmentId(): string {
+  const id = pendingAssignmentId;
+  pendingAssignmentId = '';
+  return id;
+}
 
 type Status = 'idle' | 'running' | 'cancelled' | 'completed' | 'failed';
 
@@ -41,6 +54,7 @@ const COPY: Record<Status, { title: string; message: string }> = {
         <!-- Leave caseType empty to use serverConfig.appMashupCaseType from sdk-config.json -->
         <cx-embed-case
           [caseType]="caseType"
+          [assignmentId]="assignmentId"
           (cancelled)="status.set('cancelled')"
           (completed)="status.set('completed')"
           (failed)="status.set('failed')"
@@ -90,7 +104,9 @@ export class CasePageComponent {
    * For quick tests you can override it in the URL: ?caseType=ORG-App-Work-MyCase
    */
   readonly caseType = INITIAL_CASE_TYPE;
-  readonly status = signal<Status>('idle');
+  /** Assignment to reopen on load (?assignmentId=…), used once: "Start again" creates a new case. */
+  assignmentId = takePendingAssignmentId();
+  readonly status = signal<Status>(this.assignmentId ? 'running' : 'idle');
   protected readonly copy = computed(() => COPY[this.status()]);
 
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
@@ -115,6 +131,8 @@ export class CasePageComponent {
   }
 
   start(): void {
+    // "Try again" after a failed reopen reopens the same assignment; anything else creates a new case.
+    if (this.status() !== 'failed') this.assignmentId = '';
     this.status.set('running');
   }
 }
